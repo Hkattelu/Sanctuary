@@ -1,0 +1,7 @@
+sanctuary.zip
+node_modules/
+.DS_Store
+*.local
+thoughts/
+tickets/
+plans/
