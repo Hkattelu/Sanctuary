@@ -2,7 +2,7 @@
 
 ## Phase 1: Theme State Management
 
-- [~] Task: Update storage utilities to support theme persistence
+- [x] Task: Update storage utilities to support theme persistence (8b29100)
     - [ ] Write lightweight tests for storage theme logic in `tests/storage.test.js`
     - [ ] Implement `getTheme` and `setTheme` in `utils/storage.js`
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Theme State Management' (Protocol in workflow.md)
