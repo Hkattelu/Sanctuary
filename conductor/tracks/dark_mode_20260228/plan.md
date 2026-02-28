@@ -1,11 +1,11 @@
 # Track Implementation Plan: Dark Mode Support
 
-## Phase 1: Theme State Management
+## Phase 1: Theme State Management [checkpoint: e9825c5]
 
 - [x] Task: Update storage utilities to support theme persistence (8b29100)
-    - [ ] Write lightweight tests for storage theme logic in `tests/storage.test.js`
-    - [ ] Implement `getTheme` and `setTheme` in `utils/storage.js`
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Theme State Management' (Protocol in workflow.md)
+    - [x] Write lightweight tests for storage theme logic in `tests/storage.test.js`
+    - [x] Implement `getTheme` and `setTheme` in `utils/storage.js`
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Theme State Management' (e9825c5)
 
 ## Phase 2: CSS Refactoring
 
