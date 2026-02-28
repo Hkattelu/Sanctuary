@@ -9,7 +9,7 @@
 
 ## Phase 2: CSS Refactoring
 
-- [~] Task: Define dark theme color tokens
+- [x] Task: Define dark theme color tokens (5c4f94c)
     - [ ] Update `:root` in `popup/popup.css`, `options/options.css`, and `blocked/blocked.css` to use CSS variables for all colors
     - [ ] Implement media query `@media (prefers-color-scheme: dark)` and `[data-theme='dark']` overrides
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: CSS Refactoring' (Protocol in workflow.md)
