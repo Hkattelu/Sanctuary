@@ -1,0 +1,33 @@
+# Track Implementation Plan: Dark Mode Support
+
+## Phase 1: Theme State Management
+
+- [ ] Task: Update storage utilities to support theme persistence
+    - [ ] Write lightweight tests for storage theme logic in `tests/storage.test.js`
+    - [ ] Implement `getTheme` and `setTheme` in `utils/storage.js`
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Theme State Management' (Protocol in workflow.md)
+
+## Phase 2: CSS Refactoring
+
+- [ ] Task: Define dark theme color tokens
+    - [ ] Update `:root` in `popup/popup.css`, `options/options.css`, and `blocked/blocked.css` to use CSS variables for all colors
+    - [ ] Implement media query `@media (prefers-color-scheme: dark)` and `[data-theme='dark']` overrides
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: CSS Refactoring' (Protocol in workflow.md)
+
+## Phase 3: UI and Logic Implementation
+
+- [ ] Task: Implement theme toggle in Options page
+    - [ ] Write tests for theme toggle interaction in `tests/options.test.js`
+    - [ ] Add toggle element to `options/options.html`
+    - [ ] Implement toggle event listener in `options/options.js`
+- [ ] Task: Apply theme logic to Popup and Blocked pages
+    - [ ] Write tests for theme application in `tests/theme_apply.test.js`
+    - [ ] Implement theme detection and application in `popup/popup.js` and `blocked/blocked.js`
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI and Logic Implementation' (Protocol in workflow.md)
+
+## Phase 4: Final Polish & Validation
+
+- [ ] Task: Final aesthetic review
+    - [ ] Ensure transitions are subtle and consistent
+    - [ ] Verify accessibility (WCAG AA) in dark mode
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & Validation' (Protocol in workflow.md)
