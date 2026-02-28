@@ -1,7 +1,7 @@
 /* blocked/blocked.css */
 
 :root {
-  --stone-50: oklch(0.98 0.01 70);
+  --stone: oklch(0.98 0.01 70);
   --stone-100: oklch(0.94 0.02 70);
   --stone-200: oklch(0.88 0.03 70);
   --ink: oklch(0.15 0.02 260);
@@ -10,8 +10,80 @@
   --terra: oklch(0.5 0.13 35);
   --sand: oklch(0.85 0.06 75);
   
+  --bg: var(--stone);
+  --text: var(--ink);
+  --card-bg: white;
+  --card-shadow: rgba(0,0,0,0.02);
+  --btn-primary-bg: var(--moss);
+  --btn-primary-text: var(--ink);
+  --btn-secondary-bg: var(--terra);
+  --btn-secondary-text: var(--ink);
+  --border: var(--stone-100);
+
   --font-serif: "Fraunces", serif;
   --font-sans: "Bricolage Grotesque", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stone: oklch(0.15 0.01 70);
+    --stone-100: oklch(0.2 0.02 70);
+    --stone-200: oklch(0.25 0.03 70);
+    --ink: oklch(0.95 0.02 260);
+    --moss: oklch(0.65 0.08 150);
+    --terra: oklch(0.7 0.12 35);
+    --sand: oklch(0.3 0.06 75);
+    
+    --bg: var(--stone);
+    --text: var(--ink);
+    --card-bg: oklch(0.18 0.01 70);
+    --card-shadow: rgba(0,0,0,0.2);
+    --btn-primary-bg: var(--moss);
+    --btn-primary-text: var(--ink);
+    --btn-secondary-bg: var(--terra);
+    --btn-secondary-text: var(--ink);
+    --border: var(--stone-200);
+  }
+}
+
+[data-theme='dark'] {
+  --stone: oklch(0.15 0.01 70);
+  --stone-100: oklch(0.2 0.02 70);
+  --stone-200: oklch(0.25 0.03 70);
+  --ink: oklch(0.95 0.02 260);
+  --moss: oklch(0.65 0.08 150);
+  --terra: oklch(0.7 0.12 35);
+  --sand: oklch(0.3 0.06 75);
+  
+  --bg: var(--stone);
+  --text: var(--ink);
+  --card-bg: oklch(0.18 0.01 70);
+  --card-shadow: rgba(0,0,0,0.2);
+  --btn-primary-bg: var(--moss);
+  --btn-primary-text: var(--ink);
+  --btn-secondary-bg: var(--terra);
+  --btn-secondary-text: var(--ink);
+  --border: var(--stone-200);
+}
+
+[data-theme='light'] {
+  --stone: oklch(0.98 0.01 70);
+  --stone-100: oklch(0.94 0.02 70);
+  --stone-200: oklch(0.88 0.03 70);
+  --ink: oklch(0.15 0.02 260);
+  --moss: oklch(0.45 0.09 150);
+  --terra: oklch(0.5 0.13 35);
+  --sand: oklch(0.85 0.06 75);
+  
+  --bg: var(--stone);
+  --text: var(--ink);
+  --card-bg: white;
+  --card-shadow: rgba(0,0,0,0.02);
+  --btn-primary-bg: var(--moss);
+  --btn-primary-text: var(--ink);
+  --btn-secondary-bg: var(--terra);
+  --btn-secondary-text: var(--ink);
+  --border: var(--stone-100);
 }
 
 * {
@@ -21,8 +93,8 @@
 }
 
 body {
-  background-color: var(--stone-50);
-  color: var(--ink);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   height: 100vh;
   width: 100vw;
@@ -39,7 +111,7 @@ body {
   inset: 0;
   z-index: 10;
   pointer-events: none;
-  opacity: 0.03; /* Reduced slightly to prevent washout */
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   animation: grain-breathe 10s infinite alternate ease-in-out;
 }
@@ -63,7 +135,7 @@ body {
 .orb {
   position: absolute;
   border-radius: 50%;
-  opacity: 0.5; /* Slightly reduced for better text contrast overlap */
+  opacity: 0.5;
   filter: blur(140px);
   animation: float 25s infinite alternate ease-in-out;
 }
@@ -133,9 +205,9 @@ header {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
-  font-weight: 700; /* Increased from 600 */
-  color: var(--ink);
-  opacity: 0.7; /* Increased from 0.5 */
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0.7;
 }
 
 /* Reflection Content */
@@ -149,17 +221,17 @@ header {
 .prompt-text {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 8vw, 4rem);
-  font-weight: 320; /* Increased from 200 for legibility */
+  font-weight: 320;
   font-style: italic;
-  line-height: 1.2; /* Improved line height */
+  line-height: 1.2;
   max-width: 14ch;
   animation: breathe-text 6s infinite ease-in-out;
-  color: var(--ink);
+  color: var(--text);
 }
 
 @keyframes breathe-text {
   0%, 100% { 
-    opacity: 0.9; /* Increased base opacity */
+    opacity: 0.9;
     transform: scale(0.98);
   }
   50% { 
@@ -176,22 +248,22 @@ header {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .label-in { animation: pulse-in 6s infinite ease-in-out; }
 .label-out { animation: pulse-out 6s infinite ease-in-out; }
 
 @keyframes pulse-in {
-  0% { opacity: 0.5; transform: scale(1); color: var(--ink); }
+  0% { opacity: 0.5; transform: scale(1); color: var(--text); }
   10%, 40% { opacity: 1; transform: scale(1.1); color: var(--moss); }
-  50%, 100% { opacity: 0.5; transform: scale(1); color: var(--ink); }
+  50%, 100% { opacity: 0.5; transform: scale(1); color: var(--text); }
 }
 
 @keyframes pulse-out {
-  0%, 50% { opacity: 0.5; transform: scale(1); color: var(--ink); }
+  0%, 50% { opacity: 0.5; transform: scale(1); color: var(--text); }
   60%, 90% { opacity: 1; transform: scale(1.1); color: var(--terra); }
-  100% { opacity: 0.5; transform: scale(1); color: var(--ink); }
+  100% { opacity: 0.5; transform: scale(1); color: var(--text); }
 }
 
 /* Actions */
@@ -208,7 +280,7 @@ footer {
 .zen-button {
   background: color-mix(in oklch, var(--stone-200), transparent 40%);
   border: 1px solid transparent;
-  padding: 14px 28px; /* Slightly larger touch target */
+  padding: 14px 28px;
   border-radius: 100px;
   cursor: pointer;
   display: flex;
@@ -218,7 +290,7 @@ footer {
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text);
   transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   text-decoration: none;
   backdrop-filter: blur(8px);
@@ -227,14 +299,12 @@ footer {
   isolation: isolate;
 }
 
-/* Focus State */
 .zen-button:focus-visible {
   outline: 2px solid var(--moss);
   outline-offset: 4px;
   background: color-mix(in oklch, var(--stone-200), transparent 20%);
 }
 
-/* Progress Fill Effect */
 .zen-button::before {
   content: '';
   position: absolute;
@@ -251,15 +321,15 @@ footer {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  opacity: 0.7; /* Increased from 0.5 */
+  opacity: 0.7;
   transition: opacity 0.3s;
 }
 
 .zen-button:hover {
   background: color-mix(in oklch, var(--stone-200), transparent 20%);
   transform: translateY(-2px);
-  border-color: color-mix(in oklch, var(--ink), transparent 85%);
-  box-shadow: 0 4px 20px -8px color-mix(in oklch, var(--ink), transparent 90%);
+  border-color: color-mix(in oklch, var(--text), transparent 85%);
+  box-shadow: 0 4px 20px -8px color-mix(in oklch, var(--text), transparent 90%);
 }
 
 .zen-button:active {
@@ -299,10 +369,10 @@ footer {
 
 .zen-button:disabled {
   cursor: not-allowed;
-  opacity: 0.6; /* Increased from 0.5 */
+  opacity: 0.6;
   background: transparent;
   transform: none !important;
-  color: color-mix(in oklch, var(--ink), transparent 60%);
+  color: color-mix(in oklch, var(--text), transparent 60%);
 }
 
 /* Staggered Blur Entrance */
@@ -318,7 +388,7 @@ footer {
 @keyframes blurIn {
   from { 
     opacity: 0; 
-    transform: scale(1.02); /* Reduced movement */
+    transform: scale(1.02);
     filter: blur(12px); 
   }
   to { 
@@ -339,18 +409,18 @@ footer {
   gap: 8px;
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 600; /* Increased weight */
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--ink);
+  color: var(--text);
   text-decoration: none;
-  opacity: 0.7; /* Increased from 0.3 for visibility */
+  opacity: 0.7;
   transition: all 0.3s ease;
-  padding: 10px 20px; /* Larger touch target */
-  background: color-mix(in oklch, var(--stone-50), transparent 10%); /* More solid */
+  padding: 10px 20px;
+  background: color-mix(in oklch, var(--bg), transparent 10%);
   border-radius: 100px;
   backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in oklch, var(--ink), transparent 92%); /* Subtle border by default */
+  border: 1px solid color-mix(in oklch, var(--text), transparent 92%);
 }
 
 .donation-link svg {
@@ -361,9 +431,9 @@ footer {
 .donation-link:hover {
   opacity: 1;
   transform: translateY(-2px);
-  background: var(--stone-50);
-  border-color: color-mix(in oklch, var(--ink), transparent 85%);
-  box-shadow: 0 4px 12px color-mix(in oklch, var(--ink), transparent 90%);
+  background: var(--bg);
+  border-color: color-mix(in oklch, var(--text), transparent 85%);
+  box-shadow: 0 4px 12px color-mix(in oklch, var(--text), transparent 90%);
 }
 
 .donation-link:focus-visible {
@@ -381,30 +451,30 @@ footer {
 
 /* Reddit: "The Rabbit Hole" - Earthy Orange & Slate */
 body.theme-reddit {
-  --moss: oklch(0.55 0.15 45); /* Muted Reddit Orange */
-  --terra: oklch(0.4 0.05 250); /* Deep Slate Blue */
+  --moss: oklch(0.55 0.15 45);
+  --terra: oklch(0.4 0.05 250);
 }
 
 /* LinkedIn: "The Professional Façade" - Deep Ocean & Gold */
 body.theme-linkedin {
-  --moss: oklch(0.45 0.12 250); /* Calm Professional Blue */
-  --terra: oklch(0.6 0.12 85); /* Muted Gold/Sand */
+  --moss: oklch(0.45 0.12 250);
+  --terra: oklch(0.6 0.12 85);
 }
 
 /* Instagram: "The Filtered Reality" - Sunset & Rose */
 body.theme-instagram {
-  --moss: oklch(0.55 0.2 340); /* Vibrant Pink/Magenta */
-  --terra: oklch(0.65 0.18 40); /* Warm Orange/Gold */
+  --moss: oklch(0.55 0.2 340);
+  --terra: oklch(0.65 0.18 40);
 }
 
 /* YouTube: "The Endless Stream" - Red & Dark Slate */
 body.theme-youtube {
-  --moss: oklch(0.5 0.2 25); /* Deep Red */
-  --terra: oklch(0.25 0.05 260); /* Almost Black/Slate */
+  --moss: oklch(0.5 0.2 25);
+  --terra: oklch(0.25 0.05 260);
 }
 
 /* TikTok: "The Glitch" - Cyan & Neon Red */
 body.theme-tiktok {
-  --moss: oklch(0.6 0.2 180); /* Bright Cyan */
-  --terra: oklch(0.55 0.25 340); /* Electric Pink/Red */
+  --moss: oklch(0.6 0.2 180);
+  --terra: oklch(0.55 0.25 340);
 }

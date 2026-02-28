@@ -2,13 +2,87 @@
 
 :root {
   --stone: oklch(0.98 0.01 70);
-  --ink: oklch(0.2 0.02 260);
+  --stone-100: oklch(0.94 0.02 70);
+  --stone-200: oklch(0.88 0.03 70);
+  --ink: oklch(0.15 0.02 260);
   --moss: oklch(0.55 0.08 150);
   --terra: oklch(0.6 0.12 35);
   --sand: oklch(0.85 0.06 75);
   
+  --bg: var(--stone);
+  --text: var(--ink);
+  --card-bg: white;
+  --card-shadow: rgba(0,0,0,0.02);
+  --btn-primary-bg: var(--ink);
+  --btn-primary-text: white;
+  --btn-secondary-bg: white;
+  --btn-secondary-text: var(--ink);
+  --border: var(--stone-100);
+  
   --font-serif: "Fraunces", serif;
   --font-sans: "Bricolage Grotesque", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stone: oklch(0.15 0.01 70);
+    --stone-100: oklch(0.2 0.02 70);
+    --stone-200: oklch(0.25 0.03 70);
+    --ink: oklch(0.95 0.02 260);
+    --moss: oklch(0.65 0.08 150);
+    --terra: oklch(0.7 0.12 35);
+    --sand: oklch(0.3 0.06 75);
+    
+    --bg: var(--stone);
+    --text: var(--ink);
+    --card-bg: oklch(0.18 0.01 70);
+    --card-shadow: rgba(0,0,0,0.2);
+    --btn-primary-bg: var(--ink);
+    --btn-primary-text: var(--stone);
+    --btn-secondary-bg: var(--stone-100);
+    --btn-secondary-text: var(--ink);
+    --border: var(--stone-200);
+  }
+}
+
+[data-theme='dark'] {
+  --stone: oklch(0.15 0.01 70);
+  --stone-100: oklch(0.2 0.02 70);
+  --stone-200: oklch(0.25 0.03 70);
+  --ink: oklch(0.95 0.02 260);
+  --moss: oklch(0.65 0.08 150);
+  --terra: oklch(0.7 0.12 35);
+  --sand: oklch(0.3 0.06 75);
+  
+  --bg: var(--stone);
+  --text: var(--ink);
+  --card-bg: oklch(0.18 0.01 70);
+  --card-shadow: rgba(0,0,0,0.2);
+  --btn-primary-bg: var(--ink);
+  --btn-primary-text: var(--stone);
+  --btn-secondary-bg: var(--stone-100);
+  --btn-secondary-text: var(--ink);
+  --border: var(--stone-200);
+}
+
+[data-theme='light'] {
+  --stone: oklch(0.98 0.01 70);
+  --stone-100: oklch(0.94 0.02 70);
+  --stone-200: oklch(0.88 0.03 70);
+  --ink: oklch(0.15 0.02 260);
+  --moss: oklch(0.55 0.08 150);
+  --terra: oklch(0.6 0.12 35);
+  --sand: oklch(0.85 0.06 75);
+  
+  --bg: var(--stone);
+  --text: var(--ink);
+  --card-bg: white;
+  --card-shadow: rgba(0,0,0,0.02);
+  --btn-primary-bg: var(--ink);
+  --btn-primary-text: white;
+  --btn-secondary-bg: white;
+  --btn-secondary-text: var(--ink);
+  --border: var(--stone-100);
 }
 
 * {
@@ -19,8 +93,8 @@
 
 body {
   width: 320px;
-  background-color: var(--stone);
-  color: var(--ink);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   overflow: hidden;
   padding: 24px;
@@ -31,7 +105,7 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3仿真%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 .card {
@@ -113,7 +187,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: white;
+  background: var(--card-bg);
   padding: 6px 16px;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -121,7 +195,7 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--moss);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  box-shadow: 0 4px 12px var(--card-shadow);
 }
 
 .dot {
@@ -140,8 +214,8 @@ h1 {
 .action-btn {
   border: none;
   cursor: pointer;
-  background: var(--ink);
-  color: white;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   border-radius: 20px;
   display: flex;
   align-items: center;
@@ -170,9 +244,9 @@ h1 {
 
 .icon-only {
   width: 56px;
-  background: white;
-  color: var(--ink);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  box-shadow: 0 4px 12px var(--card-shadow);
 }
 
 .action-btn:hover {
@@ -182,6 +256,7 @@ h1 {
 
 .main-action:hover {
   background: var(--moss);
+  color: white;
 }
 
 .icon-only:hover {
