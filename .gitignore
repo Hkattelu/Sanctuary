@@ -1,6 +1,8 @@
 sanctuary.zip
 node_modules/
+coverage/
 .DS_Store
+*.log
 *.local
 thoughts/
 tickets/

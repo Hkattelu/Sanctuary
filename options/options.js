@@ -1,4 +1,14 @@
 // options/options.js
+import { 
+  getBlockedSites, 
+  setBlockedSites, 
+  getDefaultSchedule, 
+  setDefaultSchedule, 
+  getBypassDuration, 
+  setBypassDuration, 
+  timeStringToMinutes, 
+  minutesToTimeString 
+} from '../utils/storage.js';
 
 const addSiteForm = document.getElementById('addSiteForm');
 const newSiteDomain = document.getElementById('newSiteDomain');

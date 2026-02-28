@@ -1,5 +1,10 @@
 // background/service-worker.js
-importScripts('../utils/storage.js');
+import { 
+  getBlockedSites, 
+  setBlockedSites, 
+  DEFAULT_BLOCKED_SITES, 
+  getBypassDuration 
+} from '../utils/storage.js';
 
 chrome.runtime.onInstalled.addListener(async () => {
   const sites = await getBlockedSites();

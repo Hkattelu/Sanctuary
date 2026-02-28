@@ -17,3 +17,8 @@
 ## Data Management
 - **Local Storage:** Used for performance-critical data like daily stats.
 - **Sync Storage:** Used for user preferences and block lists across devices.
+
+## Testing
+- **Vitest:** Next-generation testing framework for fast, ESM-native testing.
+- **jest-chrome:** Mock the `chrome` API for unit tests.
+
