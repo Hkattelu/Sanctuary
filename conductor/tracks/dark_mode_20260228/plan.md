@@ -20,7 +20,7 @@
     - [ ] Write tests for theme toggle interaction in `tests/options.test.js`
     - [ ] Add toggle element to `options/options.html`
     - [ ] Implement toggle event listener in `options/options.js`
-- [~] Task: Apply theme logic to Popup and Blocked pages
+- [x] Task: Apply theme logic to Popup and Blocked pages (a8e208f)
     - [ ] Write tests for theme application in `tests/theme_apply.test.js`
     - [ ] Implement theme detection and application in `popup/popup.js` and `blocked/blocked.js`
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: UI and Logic Implementation' (Protocol in workflow.md)
