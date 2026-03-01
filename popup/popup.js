@@ -1,5 +1,9 @@
 // popup/popup.js
-import { getTheme, getBlockedSites, setBlockedSites, getDefaultSchedule } from '../utils/storage.js';
+import { getTheme, getBlockedSites, setBlockedSites, getDefaultSchedule, getFocusMode } from '../utils/storage.js';
+
+let timerInterval;
+let longPressTimeout;
+let longPressStart;
 
 async function renderQuickAdd() {
   const sites = await getBlockedSites();
@@ -26,7 +30,7 @@ async function addNewSite(domain) {
     enabled: true,
     schedule: defaultSchedule
   });
-  
+
   await setBlockedSites(sites);
   await renderQuickAdd();
 }
@@ -40,12 +44,60 @@ async function applyTheme() {
   }
 }
 
+function updateTimerDisplay(remainingSeconds) {
+  const display = document.getElementById('focusTimerDisplay');
+  if (!display) return;
+  
+  const mins = Math.floor(remainingSeconds / 60);
+  const secs = remainingSeconds % 60;
+  display.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+async function refreshFocusUI() {
+  const focusMode = await getFocusMode();
+  const presets = document.getElementById('focusDurationPresets');
+  const activeState = document.getElementById('focusActiveState');
+  const statusText = document.getElementById('statusText');
+  const indicator = document.querySelector('.indicator');
+
+  if (focusMode) {
+    presets.classList.add('hidden');
+    activeState.classList.remove('hidden');
+    document.body.classList.add('focus-active-bg');
+    statusText.textContent = "Deep Focus Active";
+    if (indicator) indicator.style.color = "white";
+
+    const elapsed = Math.floor((Date.now() - focusMode.startTime) / 1000);
+    const remaining = Math.max(0, (focusMode.duration * 60) - elapsed);
+    
+    updateTimerDisplay(remaining);
+    
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      const newElapsed = Math.floor((Date.now() - focusMode.startTime) / 1000);
+      const newRemaining = Math.max(0, (focusMode.duration * 60) - newElapsed);
+      updateTimerDisplay(newRemaining);
+      if (newRemaining <= 0) {
+        clearInterval(timerInterval);
+        refreshFocusUI();
+      }
+    }, 1000);
+  } else {
+    presets.classList.remove('hidden');
+    activeState.classList.add('hidden');
+    document.body.classList.remove('focus-active-bg');
+    statusText.textContent = "Blocking Active";
+    if (indicator) indicator.style.color = "";
+    clearInterval(timerInterval);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   await applyTheme();
+  await renderQuickAdd();
+  await refreshFocusUI();
 
-  const statusText = document.getElementById('statusText');
   const dailySaved = document.getElementById('dailySaved');
-  const toggleAppBtn = document.getElementById('toggleApp');
   const openOptionsBtn = document.getElementById('openOptions');
 
   // Load stats
@@ -53,42 +105,54 @@ document.addEventListener('DOMContentLoaded', async () => {
   const key = `stats_${dateStr}`;
   const result = await chrome.storage.local.get(key);
   const dayStats = result[key] || {};
-  
   const totalBlocks = Object.values(dayStats).reduce((a, b) => a + b, 0);
-  // Assume each block saves ~2 minutes of mindless browsing
-  const minutesSaved = totalBlocks * 2;
-  
-  if (dailySaved) {
-    dailySaved.textContent = minutesSaved;
-  }
+  if (dailySaved) dailySaved.textContent = totalBlocks * 2;
 
   if (openOptionsBtn) {
-    openOptionsBtn.addEventListener('click', () => {
-      chrome.runtime.openOptionsPage();
-    });
+    openOptionsBtn.addEventListener('click', () => chrome.runtime.openOptionsPage());
   }
 
-  if (toggleAppBtn) {
-    const btnText = toggleAppBtn.querySelector('.btn-text');
-    const btnDetail = toggleAppBtn.querySelector('.btn-detail');
-
-    toggleAppBtn.addEventListener('click', () => {
-      // Basic interaction for the prompt
-      const originalText = btnText.textContent;
-      const originalDetail = btnDetail.textContent;
-      
-      btnText.textContent = "Breathe...";
-      btnDetail.textContent = "Entering stillness";
-      
-      setTimeout(() => {
-        btnText.textContent = originalText;
-        btnDetail.textContent = originalDetail;
-      }, 2000);
+  // Focus Mode Presets
+  document.querySelectorAll('.duration-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const duration = parseInt(btn.dataset.duration);
+      await chrome.runtime.sendMessage({ type: 'START_FOCUS_MODE', duration });
+      await refreshFocusUI();
     });
+  });
+
+  // Long Press Stop Logic
+  const stopBtn = document.getElementById('stopFocusBtn');
+  const progress = document.getElementById('exitProgress');
+
+  if (stopBtn) {
+    const startPress = (e) => {
+      e.preventDefault();
+      longPressStart = Date.now();
+      progress.style.transition = "width 3s linear";
+      progress.style.width = "100%";
+      
+      longPressTimeout = setTimeout(async () => {
+        await chrome.runtime.sendMessage({ type: 'STOP_FOCUS_MODE' });
+        await refreshFocusUI();
+        resetPress();
+      }, 3000);
+    };
+
+    const resetPress = () => {
+      clearTimeout(longPressTimeout);
+      progress.style.transition = "width 0.2s ease";
+      progress.style.width = "0%";
+    };
+
+    stopBtn.addEventListener('mousedown', startPress);
+    stopBtn.addEventListener('touchstart', startPress);
+    stopBtn.addEventListener('mouseup', resetPress);
+    stopBtn.addEventListener('mouseleave', resetPress);
+    stopBtn.addEventListener('touchend', resetPress);
   }
 
-  // Quick Add Initialize
-  await renderQuickAdd();
+  // Quick Add
   document.querySelectorAll('.pill').forEach(btn => {
     btn.addEventListener('click', () => addNewSite(btn.dataset.domain));
   });

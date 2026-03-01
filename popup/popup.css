@@ -106,8 +106,22 @@ body {
   font-family: var(--font-sans);
   overflow: hidden;
   padding: 24px;
-  transition: background-color 0.5s ease, color 0.5s ease;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s ease;
 }
+
+body.focus-active-bg {
+  --bg: var(--moss);
+  --text: white;
+  --stone-100: rgba(255,255,255,0.1);
+  --stone-200: rgba(255,255,255,0.2);
+  --card-bg: rgba(255,255,255,0.05);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ... existing grain ... */
 
 .grain {
   position: fixed;
@@ -369,4 +383,105 @@ footer {
   border-color: var(--moss);
   color: var(--moss);
   transform: translateY(-1px);
+}
+
+/* Focus Mode Enhancements */
+.duration-btn {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 0;
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 12px var(--card-shadow);
+}
+
+.duration-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--moss);
+  color: var(--moss);
+  box-shadow: 0 8px 20px var(--card-shadow);
+}
+
+.duration-btn .val {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.duration-btn .unit {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+.focus-active {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  animation: fade-in 0.5s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.timer-box {
+  text-align: center;
+}
+
+#focusTimerDisplay {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 200;
+  line-height: 1;
+  color: white;
+  letter-spacing: -0.02em;
+}
+
+.timer-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+
+.stop-btn {
+  position: relative;
+  width: 100%;
+  padding: 16px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.stop-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.progress-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: rgba(255,255,255,0.2);
+  pointer-events: none;
+  transition: width 0.1s linear;
 }

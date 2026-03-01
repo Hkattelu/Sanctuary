@@ -43,10 +43,29 @@
         </div>
       </div>
 
-      <div class="controls">
-        <button id="toggleApp" class="action-btn main-action">
-          <span class="btn-text">Enter Focus Mode</span>
-          <span class="btn-detail">Start a focus session</span>
+      <div class="controls" id="focusDurationPresets">
+        <button class="duration-btn" data-duration="15">
+          <span class="val">15</span>
+          <span class="unit">min</span>
+        </button>
+        <button class="duration-btn" data-duration="30">
+          <span class="val">30</span>
+          <span class="unit">min</span>
+        </button>
+        <button class="duration-btn" data-duration="60">
+          <span class="val">60</span>
+          <span class="unit">min</span>
+        </button>
+      </div>
+
+      <div class="focus-active hidden" id="focusActiveState">
+        <div class="timer-box">
+          <span id="focusTimerDisplay">--:--</span>
+          <span class="timer-label">of stillness</span>
+        </div>
+        <button id="stopFocusBtn" class="stop-btn">
+          <span class="btn-text">Breathe to Exit</span>
+          <div class="progress-overlay" id="exitProgress"></div>
         </button>
       </div>
 
