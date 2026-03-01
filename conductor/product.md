@@ -18,9 +18,10 @@ Sanctuary transforms the jarring experience of being "blocked" into a moment of 
 
 ## Key Features
 - **Smart Blocking:** Custom lists and schedules.
+- **Boundary Presets:** Bulk-add category-based block lists (Social Media, Adult Content, etc.).
 - **Zen Pause Page:** Breathing exercises and reflection prompts.
 - **Visual Theme Support:** Native Dark Mode support with manual overrides.
-- **The Cairn Visualizer:** A visual representation of focus wins.
+- **The Cairn Visualizer:** An organic, 3D visual representation of focus wins.
 
 ## Differentiation
 - **Mindful Aesthetic:** High-quality "Zen" look.

@@ -2,7 +2,7 @@
 
 ## Brand Personality
 - **Voice & Tone:** Calm, non-judgmental, and intentional. Avoid "hacker" jargon or aggressive error messages.
-- **Aesthetic:** Warm "stone" palette (OKLCH), organic textures, and subtle "breathing" animations.
+- **Aesthetic:** Warm "stone" palette (OKLCH), organic textures, soft 3D layered effects (Cairns), and subtle "breathing" animations.
 
 ## UX Principles
 - **The Pause:** Every interaction should facilitate a moment of stillness.
