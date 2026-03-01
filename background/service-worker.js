@@ -3,7 +3,11 @@ import {
   getBlockedSites, 
   setBlockedSites, 
   DEFAULT_BLOCKED_SITES, 
-  getBypassDuration 
+  getBypassDuration,
+  getFocusMode,
+  setFocusMode,
+  clearFocusMode,
+  PRESET_CATEGORIES
 } from '../utils/storage.js';
 
 chrome.runtime.onInstalled.addListener(async () => {
@@ -23,6 +27,8 @@ chrome.runtime.onInstalled.addListener(async () => {
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === 'checkSchedule') {
     await syncRules();
+  } else if (alarm.name === 'focusTimer') {
+    await stopFocusSession();
   } else if (alarm.name.startsWith('bypass_')) {
     const domain = alarm.name.replace('bypass_', '');
     await removeBypassRule(domain);
@@ -30,7 +36,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 });
 
 chrome.storage.onChanged.addListener(async (changes) => {
-  if (changes.blockedSites) {
+  if (changes.blockedSites || changes.focusMode) {
     await syncRules();
   }
 });
@@ -48,6 +54,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           sendResponse({ status: 'error', message: err.message });
         });
       return true; // Keep channel open for async response
+    } else if (message.type === 'START_FOCUS_MODE') {
+      startFocusSession(message.duration)
+        .then(() => sendResponse({ status: 'success' }))
+        .catch((err) => sendResponse({ status: 'error', message: err.message }));
+      return true;
+    } else if (message.type === 'STOP_FOCUS_MODE') {
+      stopFocusSession()
+        .then(() => sendResponse({ status: 'success' }))
+        .catch((err) => sendResponse({ status: 'error', message: err.message }));
+      return true;
     }
   } catch (err) {
     console.error('[Sanctuary] Message handling error:', err);
@@ -110,26 +126,51 @@ async function removeBypassRule(domain) {
   }
 }
 
-async function syncRules() {
+export async function startFocusSession(duration) {
+  const startTime = Date.now();
+  await setFocusMode(startTime, duration);
+  await chrome.alarms.create('focusTimer', { delayInMinutes: duration });
+  await syncRules();
+}
+
+export async function stopFocusSession() {
+  await clearFocusMode();
+  await chrome.alarms.clear('focusTimer');
+  await syncRules();
+}
+
+export async function syncRules() {
   const blockedSites = await getBlockedSites();
+  const focusMode = await getFocusMode();
   const now = new Date();
   const currentDay = now.getDay(); // 0 (Sun) - 6 (Sat)
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
   
-  const activeSites = blockedSites.filter(site => {
-    if (!site.enabled) return false;
-    
-    // If no schedule exists, assume always blocked
-    if (!site.schedule) return true;
-    
-    const { days, startMinutes, endMinutes } = site.schedule;
-    const dayMatch = days.includes(currentDay);
-    const timeMatch = currentMinutes >= startMinutes && currentMinutes < endMinutes;
-    
-    return dayMatch && timeMatch;
-  });
+  let sitesToBlock = [];
 
-  const rules = activeSites.map((site, index) => {
+  if (focusMode) {
+    // Nuclear Option: All user boundaries + all preset categories
+    const nuclearDomains = new Set([
+      ...blockedSites.map(s => s.domain),
+      ...Object.values(PRESET_CATEGORIES).flat()
+    ]);
+    sitesToBlock = Array.from(nuclearDomains).map(domain => ({ domain }));
+  } else {
+    sitesToBlock = blockedSites.filter(site => {
+      if (!site.enabled) return false;
+      
+      // If no schedule exists, assume always blocked
+      if (!site.schedule) return true;
+      
+      const { days, startMinutes, endMinutes } = site.schedule;
+      const dayMatch = days.includes(currentDay);
+      const timeMatch = currentMinutes >= startMinutes && currentMinutes < endMinutes;
+      
+      return dayMatch && timeMatch;
+    });
+  }
+
+  const rules = sitesToBlock.map((site, index) => {
     const id = index + 1;
     const redirectUrl = chrome.runtime.getURL(`blocked/blocked.html?site=${encodeURIComponent(site.domain)}`);
     
