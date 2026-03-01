@@ -25,13 +25,13 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
     - [x] Refine contrast and section compactness based on feedback
 - [x] Task: Conductor - User Manual Verification 'Phase 2: UI Structure & Refinement' (Protocol in workflow.md)
 
-## Phase 3: Visual Overhaul (Cairns)
+## Phase 3: Visual Overhaul (Cairns) [checkpoint: 3a3522b]
 
 - [x] Task: Redesign Cairn visual assets/CSS
     - [x] Create the "Soft 3D / Layered" organic stone styles in CSS
     - [x] Implement layered shadows and organic border-radius
     - [x] Update the Cairn rendering logic in `options.js` (if needed) or the blocked page
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Visual Overhaul' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Visual Overhaul' (Protocol in workflow.md)
 
 ## Phase 4: Final Polish & Verification
 
