@@ -19,6 +19,7 @@ Sanctuary transforms the jarring experience of being "blocked" into a moment of 
 ## Key Features
 - **Smart Blocking:** Custom lists and schedules.
 - **Zen Pause Page:** Breathing exercises and reflection prompts.
+- **Visual Theme Support:** Native Dark Mode support with manual overrides.
 - **The Cairn Visualizer:** A visual representation of focus wins.
 
 ## Differentiation

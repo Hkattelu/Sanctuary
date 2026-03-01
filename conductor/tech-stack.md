@@ -2,6 +2,7 @@
 
 ## Core Technologies
 - **JavaScript (ESM):** Main scripting language.
+- **Modules:** ES Modules used across all extension surfaces.
 - **Manifest V3:** Extension configuration.
 
 ## APIs & Permissions

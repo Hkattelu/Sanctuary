@@ -14,5 +14,5 @@
 - **Typography:** `Fraunces` (Serif) for reflection; `Bricolage Grotesque` (Sans) for structure.
 
 ## Accessibility
-- **WCAG AA Compliance:** Ensure high contrast on the light stone background for text legibility.
+- **WCAG AA Compliance:** Ensure high contrast on both light and dark backgrounds for text legibility.
 - **Low Motion:** Animations should mimic natural breathing and remain extremely subtle to avoid issues for motion-sensitive users.
