@@ -12,18 +12,18 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Storage Logic' (Protocol in workflow.md) (b546970)
 
 ## Phase 2: Popup UI & Interaction
-- [ ] Task: Duration Presets and Start Action
-    - [ ] Write tests for duration preset selection and starting focus mode in `popup/popup.js`
-    - [ ] Implement duration preset pills (15, 30, 60) in `popup/popup.html`
-    - [ ] Implement `startFocusMode` trigger in `popup/popup.js` that communicates with background script
-- [ ] Task: Focus State UI (Ambient & Timer)
-    - [ ] Write tests for UI state updates when focus mode is active in `popup/popup.js`
-    - [ ] Implement ambient color shift (CSS variables/classes) in `popup/popup.css`
-    - [ ] Implement subtle countdown timer display in `popup/popup.html` and update logic in `popup/popup.js`
-- [ ] Task: "Breathe to Exit" (Long-press)
-    - [ ] Write tests for long-press cancellation logic in `popup/popup.js`
-    - [ ] Implement 3-second long-press interaction on the Stop button in `popup/popup.js`
-    - [ ] Add visual progress indicator for the long-press (e.g., button filling up)
+- [x] Task: Duration Presets and Start Action (c4079d1)
+    - [x] Write tests for duration preset selection and starting focus mode in `popup/popup.js`
+    - [x] Implement duration preset pills (15, 30, 60) in `popup/popup.html`
+    - [x] Implement `startFocusMode` trigger in `popup/popup.js` that communicates with background script
+- [x] Task: Focus State UI (Ambient & Timer) (c4079d1)
+    - [x] Write tests for UI state updates when focus mode is active in `popup/popup.js`
+    - [x] Implement ambient color shift (CSS variables/classes) in `popup/popup.css`
+    - [x] Implement subtle countdown timer display in `popup/popup.html` and update logic in `popup/popup.js`
+- [x] Task: "Breathe to Exit" (Long-press) (c4079d1)
+    - [x] Write tests for long-press cancellation logic in `popup/popup.js`
+    - [x] Implement 3-second long-press interaction on the Stop button in `popup/popup.js`
+    - [x] Add visual progress indicator for the long-press (e.g., button filling up)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Popup UI & Interaction' (Protocol in workflow.md)
 
 ## Phase 3: Polish & Edge Cases
