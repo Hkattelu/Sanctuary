@@ -35,8 +35,8 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
 
 ## Phase 4: Final Polish & Verification
 
-- [ ] Task: Final cross-surface testing
-    - [ ] Verify Quick Add behavior on both popup and options
-    - [ ] Verify Presets add all expected URLs
-    - [ ] Verify visual consistency across themes (if applicable)
+- [x] Task: Final cross-surface testing
+    - [x] Verify Quick Add behavior on both popup and options
+    - [x] Verify Presets add all expected URLs
+    - [x] Verify visual consistency across themes (if applicable)
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & Verification' (Protocol in workflow.md)
