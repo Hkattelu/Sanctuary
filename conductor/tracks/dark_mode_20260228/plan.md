@@ -16,7 +16,7 @@
 
 ## Phase 3: UI and Logic Implementation
 
-- [~] Task: Implement theme toggle in Options page
+- [x] Task: Implement theme toggle in Options page (1b1686f)
     - [ ] Write tests for theme toggle interaction in `tests/options.test.js`
     - [ ] Add toggle element to `options/options.html`
     - [ ] Implement toggle event listener in `options/options.js`
