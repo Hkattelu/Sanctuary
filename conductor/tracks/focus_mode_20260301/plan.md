@@ -4,11 +4,11 @@
 - [x] Task: Extend Storage Utility for Focus Mode (7343305)
     - [x] Write tests for `getFocusMode`, `setFocusMode`, and `clearFocusMode` in `utils/storage.js`
     - [x] Implement `getFocusMode`, `setFocusMode`, and `clearFocusMode` using `chrome.storage.local`
-- [ ] Task: Background Logic for Timer and Rules
-    - [ ] Write tests for focus session initiation and rule synchronization in `background/service-worker.js`
-    - [ ] Implement `startFocusSession(duration)` that sets an alarm and updates `declarativeNetRequest` rules with "Nuclear" categories (Social, Entertainment, News, Adult)
-    - [ ] Implement `stopFocusSession()` that clears alarms and reverts rules
-    - [ ] Update `chrome.alarms.onAlarm` to handle focus session expiration
+- [x] Task: Background Logic for Timer and Rules (714d0d5)
+    - [x] Write tests for focus session initiation and rule synchronization in `background/service-worker.js`
+    - [x] Implement `startFocusSession(duration)` that sets an alarm and updates `declarativeNetRequest` rules with "Nuclear" categories (Social, Entertainment, News, Adult)
+    - [x] Implement `stopFocusSession()` that clears alarms and reverts rules
+    - [x] Update `chrome.alarms.onAlarm` to handle focus session expiration
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Storage Logic' (Protocol in workflow.md)
 
 ## Phase 2: Popup UI & Interaction
