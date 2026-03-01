@@ -9,7 +9,8 @@ import {
   timeStringToMinutes, 
   minutesToTimeString,
   getTheme,
-  setTheme
+  setTheme,
+  applyPreset
 } from '../utils/storage.js';
 
 const themeSelect = document.getElementById('themeSelect');
@@ -312,9 +313,23 @@ if (addSiteForm) {
   };
 }
 
-// Preset Buttons (Updated selector)
+// Preset Buttons
 document.querySelectorAll('.pill').forEach(btn => {
   btn.onclick = () => addNewSite(btn.dataset.domain);
+});
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.onclick = async () => {
+    const categoryId = btn.dataset.category;
+    const addedCount = await applyPreset(categoryId);
+    if (addedCount > 0) {
+      await renderSites();
+      await renderQuickAdd();
+      showToast(`Added ${addedCount} sites from ${categoryId} preset.`, 'success');
+    } else {
+      showToast(`All sites from ${categoryId} are already blocked.`, 'info');
+    }
+  };
 });
 
 // Import/Export

@@ -128,19 +128,47 @@ body {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px; /* Reduced gap for more compact feel */
 }
 
 header {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.icon-btn-header {
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.3;
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn-header:hover {
+  opacity: 1;
+  color: var(--moss);
+  transform: rotate(45deg);
+}
+
+.icon-btn-header svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-spacer {
+  width: 36px; /* Match the button width for centering */
 }
 
 .logo-box {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   color: var(--moss);
 }
 
@@ -155,16 +183,22 @@ header {
 
 h1 {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  margin-left: -12px; /* Visual centering adjustment */
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Consistent vertical spacing */
 }
 
 /* Stats Hero */
 .stats-hero {
   text-align: center;
-  margin-bottom: 8px;
 }
 
 .stats-hero .value {
@@ -294,4 +328,45 @@ footer {
   opacity: 0.4;
   max-width: 25ch;
   margin: 0 auto;
+}
+
+.quick-add-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.quick-add-popup .label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.4;
+}
+
+.preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pill {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pill:hover {
+  background: var(--stone-100);
+  border-color: var(--moss);
+  color: var(--moss);
+  transform: translateY(-1px);
 }

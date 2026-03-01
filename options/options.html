@@ -52,31 +52,55 @@
       <!-- Notification Toast Container -->
       <div id="notificationRoot" class="notification-container"></div>
 
-      <!-- Visual Theme -->
-      <section class="sanctuary-control theme-section">
-        <div class="list-header">
-          <h2>Visual Theme</h2>
-          <div class="header-line"></div>
-        </div>
-        <p class="section-desc">Choose an aesthetic that fits your focus.</p>
-        <div class="theme-picker-wrapper">
-          <select id="themeSelect" class="zen-select">
-            <option value="system">Follow System</option>
-            <option value="light">Always Light</option>
-            <option value="dark">Always Dark</option>
-          </select>
+      <!-- Visual Theme: Compact Version -->
+      <section class="sanctuary-control theme-section compact">
+        <div class="theme-row">
+          <div class="theme-meta">
+            <h2>Visual Theme</h2>
+            <p class="section-desc">Choose an aesthetic that fits your focus.</p>
+          </div>
+          <div class="theme-picker-wrapper">
+            <select id="themeSelect" class="zen-select">
+              <option value="system">Follow System</option>
+              <option value="light">Always Light</option>
+              <option value="dark">Always Dark</option>
+            </select>
+          </div>
         </div>
       </section>
 
       <!-- Site Management -->
       <section class="sanctuary-control">
+        
+        <!-- Phase 2: Default Schedule moved up -->
+        <div class="advanced-section">
+          <div class="list-header">
+            <h2>Default Schedule</h2>
+            <div class="header-line"></div>
+          </div>
+          <p class="section-desc">New sites will follow this schedule by default.</p>
+          <div id="defaultScheduleEditor" class="schedule-editor-wrapper">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <div class="list-header">
+          <h2>Boundaries</h2>
+          <div class="header-line"></div>
+        </div>
+
         <div class="action-bar">
-          <form id="addSiteForm" class="add-site-row">
-            <input type="text" id="newSiteDomain" placeholder="Enter domain to block (e.g. twitter.com)" required>
-            <button type="submit" class="zen-btn primary">Add Site</button>
-          </form>
-          
-          <div class="presets">
+          <div class="presets-container">
+            <span class="label">Category Presets:</span>
+            <div class="category-presets">
+              <button class="preset-btn" data-category="porn">Adult Content</button>
+              <button class="preset-btn" data-category="social">Social Media</button>
+              <button class="preset-btn" data-category="entertainment">Entertainment</button>
+              <button class="preset-btn" data-category="news">News</button>
+            </div>
+          </div>
+
+          <div class="quick-add-section">
             <span class="label">Quick Add:</span>
             <div class="preset-pills">
               <button class="pill" data-domain="x.com">X</button>
@@ -86,6 +110,11 @@
               <button class="pill" data-domain="youtube.com">YouTube</button>
             </div>
           </div>
+
+          <form id="addSiteForm" class="add-site-row">
+            <input type="text" id="newSiteDomain" placeholder="Enter domain to block (e.g. twitter.com)" required>
+            <button type="submit" class="zen-btn primary">Add Site</button>
+          </form>
         </div>
 
         <div class="list-container">
@@ -98,16 +127,7 @@
           </div>
         </div>
 
-        <div class="advanced-section">
-          <div class="list-header">
-            <h2>Default Schedule</h2>
-            <div class="header-line"></div>
-          </div>
-          <p class="section-desc">New sites will follow this schedule by default.</p>
-          <div id="defaultScheduleEditor" class="schedule-editor-wrapper">
-            <!-- Rendered via JS -->
-          </div>
-
+        <div class="advanced-section bottom-meta">
           <div class="list-header">
             <h2>Temporary Access</h2>
             <div class="header-line"></div>

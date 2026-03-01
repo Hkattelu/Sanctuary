@@ -15,13 +15,14 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
 
 ## Phase 2: UI Structure & Refinement
 
-- [ ] Task: Reorder layout and update Popup header
-    - [ ] Reorder sections in `popup.html` and `options.html` (Schedule above Quick Add)
-    - [ ] Move Gear icon to top-left in `popup.html`
-    - [ ] Adjust vertical spacing in `popup.css` and `options.css`
-- [ ] Task: Add Presets UI to Popup and Options
-    - [ ] Create the Presets button group in `popup.html` and `options.html`
-    - [ ] Style the preset buttons in `popup.css` and `options.css`
+- [x] Task: Reorder layout and update Popup header
+    - [x] Reorder sections in `popup.html` and `options.html` (Schedule above Quick Add)
+    - [x] Move Gear icon to top-left in `popup.html`
+    - [x] Adjust vertical spacing in `popup.css` and `options.css`
+- [x] Task: Add Presets UI to Popup and Options
+    - [x] Create the Presets button group in `popup.html` and `options.html`
+    - [x] Style the preset buttons in `popup.css` and `options.css`
+    - [x] Refine contrast and section compactness based on feedback
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: UI Structure & Refinement' (Protocol in workflow.md)
 
 ## Phase 3: Visual Overhaul (Cairns)
