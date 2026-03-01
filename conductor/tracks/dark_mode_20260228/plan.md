@@ -14,16 +14,16 @@
     - [x] Implement media query `@media (prefers-color-scheme: dark)` and `[data-theme='dark']` overrides
 - [x] Task: Conductor - User Manual Verification 'Phase 2: CSS Refactoring' (97c9245)
 
-## Phase 3: UI and Logic Implementation
+## Phase 3: UI and Logic Implementation [checkpoint: 117c482]
 
 - [x] Task: Implement theme toggle in Options page (1b1686f)
-    - [ ] Write tests for theme toggle interaction in `tests/options.test.js`
-    - [ ] Add toggle element to `options/options.html`
-    - [ ] Implement toggle event listener in `options/options.js`
+    - [x] Write tests for theme toggle interaction in `tests/options.test.js`
+    - [x] Add toggle element to `options/options.html`
+    - [x] Implement toggle event listener in `options/options.js`
 - [x] Task: Apply theme logic to Popup and Blocked pages (a8e208f)
-    - [ ] Write tests for theme application in `tests/theme_apply.test.js`
-    - [ ] Implement theme detection and application in `popup/popup.js` and `blocked/blocked.js`
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI and Logic Implementation' (Protocol in workflow.md)
+    - [x] Write tests for theme application in `tests/theme_apply.test.js`
+    - [x] Implement theme detection and application in `popup/popup.js` and `blocked/blocked.js`
+- [x] Task: Conductor - User Manual Verification 'Phase 3: UI and Logic Implementation' (117c482)
 
 ## Phase 4: Final Polish & Validation
 
