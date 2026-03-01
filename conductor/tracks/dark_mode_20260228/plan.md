@@ -7,12 +7,12 @@
     - [x] Implement `getTheme` and `setTheme` in `utils/storage.js`
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Theme State Management' (e9825c5)
 
-## Phase 2: CSS Refactoring
+## Phase 2: CSS Refactoring [checkpoint: 97c9245]
 
 - [x] Task: Define dark theme color tokens (5c4f94c)
-    - [ ] Update `:root` in `popup/popup.css`, `options/options.css`, and `blocked/blocked.css` to use CSS variables for all colors
-    - [ ] Implement media query `@media (prefers-color-scheme: dark)` and `[data-theme='dark']` overrides
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: CSS Refactoring' (Protocol in workflow.md)
+    - [x] Update `:root` in `popup/popup.css`, `options/options.css`, and `blocked/blocked.css` to use CSS variables for all colors
+    - [x] Implement media query `@media (prefers-color-scheme: dark)` and `[data-theme='dark']` overrides
+- [x] Task: Conductor - User Manual Verification 'Phase 2: CSS Refactoring' (97c9245)
 
 ## Phase 3: UI and Logic Implementation
 
