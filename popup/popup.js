@@ -1,6 +1,18 @@
 // popup/popup.js
+import { getTheme } from '../utils/storage.js';
+
+async function applyTheme() {
+  const theme = await getTheme();
+  if (theme === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
+  await applyTheme();
+
   const statusText = document.getElementById('statusText');
   const dailySaved = document.getElementById('dailySaved');
   const toggleAppBtn = document.getElementById('toggleApp');

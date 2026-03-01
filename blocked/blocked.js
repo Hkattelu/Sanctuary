@@ -1,6 +1,18 @@
 // blocked/blocked.js
+import { getTheme } from '../utils/storage.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+async function applyTheme() {
+  const theme = await getTheme();
+  if (theme === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await applyTheme();
+
   const urlParams = new URLSearchParams(window.location.search);
   const domain = urlParams.get('site') || 'this site';
   const siteNameEl = document.getElementById('siteName');
