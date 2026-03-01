@@ -25,9 +25,9 @@
     - [x] Implement theme detection and application in `popup/popup.js` and `blocked/blocked.js`
 - [x] Task: Conductor - User Manual Verification 'Phase 3: UI and Logic Implementation' (117c482)
 
-## Phase 4: Final Polish & Validation
+## Phase 4: Final Polish & Validation [checkpoint: afe8a39]
 
-- [ ] Task: Final aesthetic review
-    - [ ] Ensure transitions are subtle and consistent
-    - [ ] Verify accessibility (WCAG AA) in dark mode
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & Validation' (Protocol in workflow.md)
+- [x] Task: Final aesthetic review (afe8a39)
+    - [x] Ensure transitions are subtle and consistent
+    - [x] Verify accessibility (WCAG AA) in dark mode
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & Validation' (afe8a39)
