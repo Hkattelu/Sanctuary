@@ -2,16 +2,16 @@
 
 This plan outlines the steps for improving the Quick Add feature, adding category presets, refining the UI layout, and overhauling the Cairn visuals.
 
-## Phase 1: Logic & Data (Quick Add & Presets)
+## Phase 1: Logic & Data (Quick Add & Presets) [checkpoint: b8ab03d]
 
 - [x] Task: Implement dynamic filtering for Quick Add chips
     - [x] Create utility to check if a URL is already in the block list
     - [x] Modify `popup.js` and `options.js` to filter out already-blocked chips on load
-- [~] Task: Implement Category Presets logic
+- [x] Task: Implement Category Presets logic
     - [x] Define the URL sets for each category (Porn, Social, Entertainment, News)
     - [x] Create a function to bulk-add a category's URLs to storage
-    - [ ] Add event listeners to the new preset buttons
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Logic & Data' (Protocol in workflow.md)
+    - [x] Add event listeners to the new preset buttons
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Logic & Data' (Protocol in workflow.md)
 
 ## Phase 2: UI Structure & Refinement
 
