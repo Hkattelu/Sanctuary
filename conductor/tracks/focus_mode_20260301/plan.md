@@ -1,6 +1,6 @@
 # Implementation Plan: Focus Mode
 
-## Phase 1: Foundation & Storage Logic
+## Phase 1: Foundation & Storage Logic [checkpoint: b546970]
 - [x] Task: Extend Storage Utility for Focus Mode (7343305)
     - [x] Write tests for `getFocusMode`, `setFocusMode`, and `clearFocusMode` in `utils/storage.js`
     - [x] Implement `getFocusMode`, `setFocusMode`, and `clearFocusMode` using `chrome.storage.local`
@@ -9,7 +9,7 @@
     - [x] Implement `startFocusSession(duration)` that sets an alarm and updates `declarativeNetRequest` rules with "Nuclear" categories (Social, Entertainment, News, Adult)
     - [x] Implement `stopFocusSession()` that clears alarms and reverts rules
     - [x] Update `chrome.alarms.onAlarm` to handle focus session expiration
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Storage Logic' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Storage Logic' (Protocol in workflow.md) (b546970)
 
 ## Phase 2: Popup UI & Interaction
 - [ ] Task: Duration Presets and Start Action
