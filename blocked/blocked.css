@@ -111,6 +111,7 @@ body {
   justify-content: center;
   align-items: center;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 /* Texture Overlay */
@@ -447,7 +448,7 @@ footer {
   transform: translateY(-2px);
   background: var(--bg);
   border-color: color-mix(in oklch, var(--text), transparent 85%);
-  box-shadow: 0 4px 12px color-mix(in oklch, var(--text), transparent 90%);
+  box-shadow: 0 4px 12px var(--card-shadow);
 }
 
 .donation-link:focus-visible {

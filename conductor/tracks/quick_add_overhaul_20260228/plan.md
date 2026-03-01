@@ -1,0 +1,41 @@
+# Implementation Plan: Quick Add Improvements & Cairn Visual Overhaul
+
+This plan outlines the steps for improving the Quick Add feature, adding category presets, refining the UI layout, and overhauling the Cairn visuals.
+
+## Phase 1: Logic & Data (Quick Add & Presets)
+
+- [ ] Task: Implement dynamic filtering for Quick Add chips
+    - [ ] Create utility to check if a URL is already in the block list
+    - [ ] Modify `popup.js` and `options.js` to filter out already-blocked chips on load
+- [ ] Task: Implement Category Presets logic
+    - [ ] Define the URL sets for each category (Porn, Social, Entertainment, News)
+    - [ ] Create a function to bulk-add a category's URLs to storage
+    - [ ] Add event listeners to the new preset buttons
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Logic & Data' (Protocol in workflow.md)
+
+## Phase 2: UI Structure & Refinement
+
+- [ ] Task: Reorder layout and update Popup header
+    - [ ] Reorder sections in `popup.html` and `options.html` (Schedule above Quick Add)
+    - [ ] Move Gear icon to top-left in `popup.html`
+    - [ ] Adjust vertical spacing in `popup.css` and `options.css`
+- [ ] Task: Add Presets UI to Popup and Options
+    - [ ] Create the Presets button group in `popup.html` and `options.html`
+    - [ ] Style the preset buttons in `popup.css` and `options.css`
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI Structure & Refinement' (Protocol in workflow.md)
+
+## Phase 3: Visual Overhaul (Cairns)
+
+- [ ] Task: Redesign Cairn visual assets/CSS
+    - [ ] Create the "Soft 3D / Layered" organic stone styles in CSS
+    - [ ] Implement layered shadows and organic border-radius
+    - [ ] Update the Cairn rendering logic in `options.js` (if needed) or the blocked page
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Visual Overhaul' (Protocol in workflow.md)
+
+## Phase 4: Final Polish & Verification
+
+- [ ] Task: Final cross-surface testing
+    - [ ] Verify Quick Add behavior on both popup and options
+    - [ ] Verify Presets add all expected URLs
+    - [ ] Verify visual consistency across themes (if applicable)
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & Verification' (Protocol in workflow.md)

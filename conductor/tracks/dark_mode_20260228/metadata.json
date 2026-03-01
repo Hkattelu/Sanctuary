@@ -1,8 +1,0 @@
-{
-  "track_id": "dark_mode_20260228",
-  "type": "feature",
-  "status": "new",
-  "created_at": "2026-02-28T13:51:00Z",
-  "updated_at": "2026-02-28T13:51:00Z",
-  "description": "Implement dark mode across all extension pages (popup, options, blocked) with system preference detection and a manual toggle."
-}

@@ -106,6 +106,7 @@ body {
   font-family: var(--font-sans);
   overflow: hidden;
   padding: 24px;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 .grain {
@@ -210,6 +211,7 @@ h1 {
   letter-spacing: 0.1em;
   color: var(--moss);
   box-shadow: 0 4px 12px var(--card-shadow);
+  transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
 }
 
 .dot {
@@ -217,6 +219,7 @@ h1 {
   height: 6px;
   background: var(--moss);
   border-radius: 50%;
+  transition: background-color 0.5s ease;
 }
 
 /* Controls */
@@ -234,7 +237,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.5s ease, color 0.5s ease;
 }
 
 .main-action {
@@ -261,16 +264,17 @@ h1 {
   background: var(--btn-secondary-bg);
   color: var(--btn-secondary-text);
   box-shadow: 0 4px 12px var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
 }
 
 .action-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 20px var(--card-shadow);
 }
 
 .main-action:hover {
   background: var(--moss);
-  color: white;
+  color: var(--stone);
 }
 
 .icon-only:hover {
