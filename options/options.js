@@ -262,9 +262,24 @@ function readEditor(editor) {
   return { days, startMinutes, endMinutes };
 }
 
+async function renderQuickAdd() {
+  const sites = await getBlockedSites();
+  const blockedDomains = new Set(sites.map(s => s.domain));
+  
+  document.querySelectorAll('.pill').forEach(btn => {
+    const domain = btn.dataset.domain;
+    if (blockedDomains.has(domain)) {
+      btn.style.display = 'none';
+    } else {
+      btn.style.display = 'inline-flex';
+    }
+  });
+}
+
 async function saveSites(sites) {
   await setBlockedSites(sites);
   await renderSites();
+  await renderQuickAdd();
 }
 
 async function addNewSite(domain) {
@@ -349,6 +364,7 @@ async function init() {
   
   await renderStats();
   await renderSites();
+  await renderQuickAdd();
   await renderAdvanced();
 }
 

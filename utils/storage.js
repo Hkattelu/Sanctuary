@@ -31,6 +31,44 @@ export async function setBlockedSites(sites) {
   await chrome.storage.sync.set({ blockedSites: sites });
 }
 
+export async function isSiteBlocked(domain) {
+  const sites = await getBlockedSites();
+  return sites.some(site => site.domain === domain);
+}
+
+export const PRESET_CATEGORIES = {
+  social: ['facebook.com', 'x.com', 'instagram.com', 'tiktok.com', 'linkedin.com'],
+  entertainment: ['youtube.com', 'netflix.com', 'twitch.tv', 'disneyplus.com'],
+  news: ['reddit.com', 'cnn.com', 'bbc.com', 'nytimes.com', 'theguardian.com'],
+  porn: ['pornhub.com', 'xvideos.com', 'xnxx.com', 'redtube.com'] // Basic illustrative set
+};
+
+export async function applyPreset(categoryId) {
+  const domains = PRESET_CATEGORIES[categoryId];
+  if (!domains) return;
+
+  const sites = await getBlockedSites();
+  const defaultSchedule = await getDefaultSchedule();
+  let addedCount = 0;
+
+  domains.forEach(domain => {
+    if (!sites.some(s => s.domain === domain)) {
+      sites.push({
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        domain: domain,
+        enabled: true,
+        schedule: defaultSchedule
+      });
+      addedCount++;
+    }
+  });
+
+  if (addedCount > 0) {
+    await setBlockedSites(sites);
+  }
+  return addedCount;
+}
+
 export const STANDARD_SCHEDULE = {
   days: [1, 2, 3, 4, 5], // Mon-Fri
   startMinutes: 540,      // 9:00 AM

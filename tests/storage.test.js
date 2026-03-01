@@ -58,6 +58,39 @@ describe('Storage Utils - Blocked Sites', () => {
     await setBlockedSites(mockSites);
     expect(chrome.storage.sync.set).toHaveBeenCalledWith({ blockedSites: mockSites });
   });
+
+  it('should return true if site is blocked', async () => {
+    const mockSites = [{ id: 'test', domain: 'test.com' }];
+    chrome.storage.sync.get.mockResolvedValue({ blockedSites: mockSites });
+    const { isSiteBlocked } = await import('../utils/storage.js');
+    expect(await isSiteBlocked('test.com')).toBe(true);
+  });
+
+  it('should return false if site is not blocked', async () => {
+    const mockSites = [{ id: 'test', domain: 'test.com' }];
+    chrome.storage.sync.get.mockResolvedValue({ blockedSites: mockSites });
+    const { isSiteBlocked } = await import('../utils/storage.js');
+    expect(await isSiteBlocked('other.com')).toBe(false);
+  });
+
+  it('should apply preset and return count of added sites', async () => {
+    chrome.storage.sync.get.mockResolvedValue({ blockedSites: [] });
+    const { applyPreset } = await import('../utils/storage.js');
+    const count = await applyPreset('social');
+    expect(count).toBeGreaterThan(0);
+    expect(chrome.storage.sync.set).toHaveBeenCalled();
+  });
+
+  it('should not add duplicates when applying preset', async () => {
+    const { PRESET_CATEGORIES } = await import('../utils/storage.js');
+    const existingDomain = PRESET_CATEGORIES.social[0];
+    chrome.storage.sync.get.mockResolvedValue({ 
+      blockedSites: [{ id: '1', domain: existingDomain }] 
+    });
+    const { applyPreset } = await import('../utils/storage.js');
+    const count = await applyPreset('social');
+    expect(count).toBe(PRESET_CATEGORIES.social.length - 1);
+  });
 });
 
 describe('Storage Utils - Schedule & Bypass', () => {

@@ -4,12 +4,12 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
 
 ## Phase 1: Logic & Data (Quick Add & Presets)
 
-- [ ] Task: Implement dynamic filtering for Quick Add chips
-    - [ ] Create utility to check if a URL is already in the block list
-    - [ ] Modify `popup.js` and `options.js` to filter out already-blocked chips on load
-- [ ] Task: Implement Category Presets logic
-    - [ ] Define the URL sets for each category (Porn, Social, Entertainment, News)
-    - [ ] Create a function to bulk-add a category's URLs to storage
+- [x] Task: Implement dynamic filtering for Quick Add chips
+    - [x] Create utility to check if a URL is already in the block list
+    - [x] Modify `popup.js` and `options.js` to filter out already-blocked chips on load
+- [~] Task: Implement Category Presets logic
+    - [x] Define the URL sets for each category (Porn, Social, Entertainment, News)
+    - [x] Create a function to bulk-add a category's URLs to storage
     - [ ] Add event listeners to the new preset buttons
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Logic & Data' (Protocol in workflow.md)
 

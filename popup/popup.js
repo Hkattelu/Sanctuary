@@ -1,5 +1,35 @@
 // popup/popup.js
-import { getTheme } from '../utils/storage.js';
+import { getTheme, getBlockedSites, setBlockedSites, getDefaultSchedule } from '../utils/storage.js';
+
+async function renderQuickAdd() {
+  const sites = await getBlockedSites();
+  const blockedDomains = new Set(sites.map(s => s.domain));
+  
+  document.querySelectorAll('.pill').forEach(btn => {
+    const domain = btn.dataset.domain;
+    if (blockedDomains.has(domain)) {
+      btn.style.display = 'none';
+    } else {
+      btn.style.display = 'inline-flex';
+    }
+  });
+}
+
+async function addNewSite(domain) {
+  const sites = await getBlockedSites();
+  if (sites.some(s => s.domain === domain)) return;
+  
+  const defaultSchedule = await getDefaultSchedule();
+  sites.push({
+    id: Date.now().toString(),
+    domain: domain,
+    enabled: true,
+    schedule: defaultSchedule
+  });
+  
+  await setBlockedSites(sites);
+  await renderQuickAdd();
+}
 
 async function applyTheme() {
   const theme = await getTheme();
@@ -56,4 +86,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       }, 2000);
     });
   }
+
+  // Quick Add Initialize
+  await renderQuickAdd();
+  document.querySelectorAll('.pill').forEach(btn => {
+    btn.addEventListener('click', () => addNewSite(btn.dataset.domain));
+  });
 });
