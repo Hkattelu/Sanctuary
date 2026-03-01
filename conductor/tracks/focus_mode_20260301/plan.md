@@ -1,0 +1,36 @@
+# Implementation Plan: Focus Mode
+
+## Phase 1: Foundation & Storage Logic
+- [ ] Task: Extend Storage Utility for Focus Mode
+    - [ ] Write tests for `getFocusMode`, `setFocusMode`, and `clearFocusMode` in `utils/storage.js`
+    - [ ] Implement `getFocusMode`, `setFocusMode`, and `clearFocusMode` using `chrome.storage.local`
+- [ ] Task: Background Logic for Timer and Rules
+    - [ ] Write tests for focus session initiation and rule synchronization in `background/service-worker.js`
+    - [ ] Implement `startFocusSession(duration)` that sets an alarm and updates `declarativeNetRequest` rules with "Nuclear" categories (Social, Entertainment, News, Adult)
+    - [ ] Implement `stopFocusSession()` that clears alarms and reverts rules
+    - [ ] Update `chrome.alarms.onAlarm` to handle focus session expiration
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Storage Logic' (Protocol in workflow.md)
+
+## Phase 2: Popup UI & Interaction
+- [ ] Task: Duration Presets and Start Action
+    - [ ] Write tests for duration preset selection and starting focus mode in `popup/popup.js`
+    - [ ] Implement duration preset pills (15, 30, 60) in `popup/popup.html`
+    - [ ] Implement `startFocusMode` trigger in `popup/popup.js` that communicates with background script
+- [ ] Task: Focus State UI (Ambient & Timer)
+    - [ ] Write tests for UI state updates when focus mode is active in `popup/popup.js`
+    - [ ] Implement ambient color shift (CSS variables/classes) in `popup/popup.css`
+    - [ ] Implement subtle countdown timer display in `popup/popup.html` and update logic in `popup/popup.js`
+- [ ] Task: "Breathe to Exit" (Long-press)
+    - [ ] Write tests for long-press cancellation logic in `popup/popup.js`
+    - [ ] Implement 3-second long-press interaction on the Stop button in `popup/popup.js`
+    - [ ] Add visual progress indicator for the long-press (e.g., button filling up)
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Popup UI & Interaction' (Protocol in workflow.md)
+
+## Phase 3: Polish & Edge Cases
+- [ ] Task: Persistence & Re-hydration
+    - [ ] Write tests for UI state re-hydration when popup is reopened during an active session
+    - [ ] Implement logic to check for active focus session on popup load and restore UI state (timer, background)
+- [ ] Task: Final Polish & Refinement
+    - [ ] Review and refine "Nuclear" block list categories in `utils/storage.js`
+    - [ ] Audit "non-aggressive" timer aesthetics and ambient transitions
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Polish & Edge Cases' (Protocol in workflow.md)
