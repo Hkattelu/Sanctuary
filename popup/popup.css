@@ -351,12 +351,41 @@ footer {
   align-items: center;
 }
 
-.quick-add-popup .label {
+.controls-header {
+  text-align: center;
+  margin-bottom: -12px;
+}
+
+.controls-header .label {
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   opacity: 0.4;
+}
+
+/* Flash Effect */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--moss);
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.flash-active {
+  animation: flash-sequence 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes flash-sequence {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.duration-btn:active {
+  transform: scale(0.95);
 }
 
 .preset-pills {

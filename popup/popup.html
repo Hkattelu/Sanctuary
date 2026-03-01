@@ -11,6 +11,8 @@
 </head>
 <body class="zen-popup">
   <div class="grain"></div>
+  <div id="flashOverlay" class="flash-overlay"></div>
+  <audio id="focusSound" src="../assets/shutter.mp3"></audio>
   
   <div class="card">
     <header>
@@ -43,6 +45,9 @@
         </div>
       </div>
 
+      <div class="controls-header" id="focusHeader">
+        <span class="label">Start Focus Session</span>
+      </div>
       <div class="controls" id="focusDurationPresets">
         <button class="duration-btn" data-duration="15">
           <span class="val">15</span>

@@ -53,16 +53,34 @@ function updateTimerDisplay(remainingSeconds) {
   display.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
+async function triggerStartSequence() {
+  const flash = document.getElementById('flashOverlay');
+  const sound = document.getElementById('focusSound');
+  
+  if (flash) {
+    flash.classList.remove('flash-active');
+    void flash.offsetWidth; // trigger reflow
+    flash.classList.add('flash-active');
+  }
+  
+  if (sound) {
+    sound.currentTime = 0;
+    sound.play().catch(() => {}); // ignore autoplay restrictions
+  }
+}
+
 async function refreshFocusUI() {
   const focusMode = await getFocusMode();
   const presets = document.getElementById('focusDurationPresets');
+  const header = document.getElementById('focusHeader');
   const activeState = document.getElementById('focusActiveState');
   const statusText = document.getElementById('statusText');
   const indicator = document.querySelector('.indicator');
 
   if (focusMode) {
-    presets.classList.add('hidden');
-    activeState.classList.remove('hidden');
+    if (presets) presets.classList.add('hidden');
+    if (header) header.classList.add('hidden');
+    if (activeState) activeState.classList.remove('hidden');
     document.body.classList.add('focus-active-bg');
     statusText.textContent = "Deep Focus Active";
     if (indicator) indicator.style.color = "white";
@@ -83,8 +101,9 @@ async function refreshFocusUI() {
       }
     }, 1000);
   } else {
-    presets.classList.remove('hidden');
-    activeState.classList.add('hidden');
+    if (presets) presets.classList.remove('hidden');
+    if (header) header.classList.remove('hidden');
+    if (activeState) activeState.classList.add('hidden');
     document.body.classList.remove('focus-active-bg');
     statusText.textContent = "Blocking Active";
     if (indicator) indicator.style.color = "";
@@ -116,8 +135,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.duration-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const duration = parseInt(btn.dataset.duration);
-      await chrome.runtime.sendMessage({ type: 'START_FOCUS_MODE', duration });
-      await refreshFocusUI();
+      await triggerStartSequence();
+      // Slight delay to allow flash to start
+      setTimeout(async () => {
+        await chrome.runtime.sendMessage({ type: 'START_FOCUS_MODE', duration });
+        await refreshFocusUI();
+      }, 100);
     });
   });
 
