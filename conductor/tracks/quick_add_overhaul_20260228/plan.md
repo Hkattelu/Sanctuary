@@ -27,10 +27,10 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
 
 ## Phase 3: Visual Overhaul (Cairns)
 
-- [ ] Task: Redesign Cairn visual assets/CSS
-    - [ ] Create the "Soft 3D / Layered" organic stone styles in CSS
-    - [ ] Implement layered shadows and organic border-radius
-    - [ ] Update the Cairn rendering logic in `options.js` (if needed) or the blocked page
+- [x] Task: Redesign Cairn visual assets/CSS
+    - [x] Create the "Soft 3D / Layered" organic stone styles in CSS
+    - [x] Implement layered shadows and organic border-radius
+    - [x] Update the Cairn rendering logic in `options.js` (if needed) or the blocked page
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Visual Overhaul' (Protocol in workflow.md)
 
 ## Phase 4: Final Polish & Verification

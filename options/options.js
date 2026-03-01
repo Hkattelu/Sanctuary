@@ -65,18 +65,32 @@ async function renderCairn(totalBlocks) {
   if (!cairnContainer) return;
   
   cairnContainer.innerHTML = '';
-  // Number of stones: 1 stone per 5 blocks, max 8 stones for visual balance
-  const stoneCount = Math.min(Math.floor(totalBlocks / 5) + 1, 8);
+  // Number of stones: 1 stone per 5 blocks, max 12 stones
+  const stoneCount = Math.min(Math.floor(totalBlocks / 5) + 1, 12);
   
   for (let i = 0; i < stoneCount; i++) {
     const stone = document.createElement('div');
     stone.className = 'stone';
-    // Randomize shape slightly for organic feel
-    const width = 100 - (i * 10);
-    const height = 40 - (i * 2);
+    
+    // Scale and shape logic
+    const baseWidth = 120;
+    const width = Math.max(40, baseWidth - (i * 8) - (Math.random() * 10));
+    const height = Math.max(20, 45 - (i * 1.5) - (Math.random() * 5));
+    
     stone.style.width = `${width}px`;
     stone.style.height = `${height}px`;
-    stone.style.animationDelay = `${i * 0.1}s`;
+    
+    // Random rotation for organic stack
+    const rotation = (Math.random() * 6 - 3).toFixed(1); // -3deg to 3deg
+    stone.style.transform = `rotate(${rotation}deg)`;
+    
+    // Asymmetric offset
+    const offset = (Math.random() * 10 - 5).toFixed(1);
+    stone.style.marginLeft = `${offset}px`;
+    
+    stone.style.animationDelay = `${i * 0.15}s`;
+    stone.style.zIndex = stoneCount - i;
+    
     cairnContainer.appendChild(stone);
   }
 }
