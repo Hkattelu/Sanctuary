@@ -13,7 +13,7 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
     - [x] Add event listeners to the new preset buttons
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Logic & Data' (Protocol in workflow.md)
 
-## Phase 2: UI Structure & Refinement
+## Phase 2: UI Structure & Refinement [checkpoint: 9cce081]
 
 - [x] Task: Reorder layout and update Popup header
     - [x] Reorder sections in `popup.html` and `options.html` (Schedule above Quick Add)
@@ -23,7 +23,7 @@ This plan outlines the steps for improving the Quick Add feature, adding categor
     - [x] Create the Presets button group in `popup.html` and `options.html`
     - [x] Style the preset buttons in `popup.css` and `options.css`
     - [x] Refine contrast and section compactness based on feedback
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI Structure & Refinement' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: UI Structure & Refinement' (Protocol in workflow.md)
 
 ## Phase 3: Visual Overhaul (Cairns)
 
