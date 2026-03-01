@@ -1,9 +1,9 @@
 # Implementation Plan: Focus Mode
 
 ## Phase 1: Foundation & Storage Logic
-- [ ] Task: Extend Storage Utility for Focus Mode
-    - [ ] Write tests for `getFocusMode`, `setFocusMode`, and `clearFocusMode` in `utils/storage.js`
-    - [ ] Implement `getFocusMode`, `setFocusMode`, and `clearFocusMode` using `chrome.storage.local`
+- [x] Task: Extend Storage Utility for Focus Mode (7343305)
+    - [x] Write tests for `getFocusMode`, `setFocusMode`, and `clearFocusMode` in `utils/storage.js`
+    - [x] Implement `getFocusMode`, `setFocusMode`, and `clearFocusMode` using `chrome.storage.local`
 - [ ] Task: Background Logic for Timer and Rules
     - [ ] Write tests for focus session initiation and rule synchronization in `background/service-worker.js`
     - [ ] Implement `startFocusSession(duration)` that sets an alarm and updates `declarativeNetRequest` rules with "Nuclear" categories (Social, Entertainment, News, Adult)
