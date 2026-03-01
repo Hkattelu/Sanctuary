@@ -7,8 +7,3 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-
-
-- [x] **Track: Focus Mode Implementation**
-
-*Link: [./tracks/focus_mode_20260301/](./tracks/focus_mode_20260301/)*
