@@ -6,6 +6,7 @@
 
 ## UX Principles
 - **The Pause:** Every interaction should facilitate a moment of stillness.
+- **Deep Focus:** Focus mode uses high-impact "rituals" (shutter sound, screen flash, and long-press "Breathe to Exit") to anchor the user's intention.
 - **Privacy First:** No accounts, no tracking. All data (stats, blocklists) stays local.
 - **Subtle Feedback:** Use soft blurs and gentle pulses for UI state changes.
 
