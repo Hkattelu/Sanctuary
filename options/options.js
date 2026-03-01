@@ -7,8 +7,29 @@ import {
   getBypassDuration, 
   setBypassDuration, 
   timeStringToMinutes, 
-  minutesToTimeString 
+  minutesToTimeString,
+  getTheme,
+  setTheme
 } from '../utils/storage.js';
+
+const themeSelect = document.getElementById('themeSelect');
+
+async function applyTheme(theme) {
+  if (theme === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+}
+
+if (themeSelect) {
+  themeSelect.addEventListener('change', async (e) => {
+    const theme = e.target.value;
+    await applyTheme(theme);
+    await setTheme(theme);
+    showToast(`Theme set to ${theme}.`, 'success');
+  });
+}
 
 const addSiteForm = document.getElementById('addSiteForm');
 const newSiteDomain = document.getElementById('newSiteDomain');
@@ -322,6 +343,10 @@ if (importFile) {
 }
 
 async function init() {
+  const theme = await getTheme();
+  if (themeSelect) themeSelect.value = theme;
+  await applyTheme(theme);
+  
   await renderStats();
   await renderSites();
   await renderAdvanced();

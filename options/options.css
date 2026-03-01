@@ -630,6 +630,35 @@ input[type="number"] {
   opacity: 1;
 }
 
+.zen-select {
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  max-width: 240px;
+}
+
+.zen-select:focus {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 4px rgba(85, 140, 100, 0.05);
+}
+
+.theme-picker-wrapper {
+  margin-top: 16px;
+}
+
+.theme-section {
+  margin-bottom: 80px;
+}
+
 .hidden { display: none; }
 
 .fade-in {
