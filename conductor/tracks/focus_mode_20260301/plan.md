@@ -27,10 +27,10 @@
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Popup UI & Interaction' (Protocol in workflow.md)
 
 ## Phase 3: Polish & Edge Cases
-- [ ] Task: Persistence & Re-hydration
-    - [ ] Write tests for UI state re-hydration when popup is reopened during an active session
-    - [ ] Implement logic to check for active focus session on popup load and restore UI state (timer, background)
-- [ ] Task: Final Polish & Refinement
-    - [ ] Review and refine "Nuclear" block list categories in `utils/storage.js`
-    - [ ] Audit "non-aggressive" timer aesthetics and ambient transitions
+- [x] Task: Persistence & Re-hydration (286c6b9)
+    - [x] Write tests for UI state re-hydration when popup is reopened during an active session
+    - [x] Implement logic to check for active focus session on popup load and restore UI state (timer, background)
+- [x] Task: Final Polish & Refinement (286c6b9)
+    - [x] Review and refine "Nuclear" block list categories in `utils/storage.js`
+    - [x] Audit "non-aggressive" timer aesthetics and ambient transitions
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Polish & Edge Cases' (Protocol in workflow.md)
