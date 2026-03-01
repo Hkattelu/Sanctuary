@@ -115,3 +115,18 @@ export async function getTheme() {
 export async function setTheme(theme) {
   await chrome.storage.sync.set({ theme });
 }
+
+export async function getFocusMode() {
+  const result = await chrome.storage.local.get('focusMode');
+  return result.focusMode || null;
+}
+
+export async function setFocusMode(startTime, duration) {
+  await chrome.storage.local.set({ 
+    focusMode: { startTime, duration } 
+  });
+}
+
+export async function clearFocusMode() {
+  await chrome.storage.local.remove('focusMode');
+}
