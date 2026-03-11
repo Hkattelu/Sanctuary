@@ -64,8 +64,14 @@ async function triggerStartSequence() {
   }
   
   if (sound) {
-    sound.currentTime = 0;
-    sound.play().catch(() => {}); // ignore autoplay restrictions
+    // Only try to play if we haven't failed before
+    if (sound.dataset.failed !== 'true') {
+      sound.src = '../assets/shutter.mp3';
+      sound.currentTime = 0;
+      sound.play().catch(() => {
+        sound.dataset.failed = 'true';
+      });
+    }
   }
 }
 

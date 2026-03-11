@@ -5,8 +5,8 @@
   --stone-100: oklch(0.94 0.02 70);
   --stone-200: oklch(0.88 0.03 70);
   --ink: oklch(0.15 0.02 260);
-  --moss: oklch(0.55 0.08 150);
-  --terra: oklch(0.6 0.12 35);
+  --moss: oklch(0.35 0.08 150); /* Darker green */
+  --terra: oklch(0.4 0.1 35);    /* Darker terra */
   --sand: oklch(0.85 0.06 75);
   
   --bg: var(--stone);
@@ -160,11 +160,23 @@ h1 {
 
 .subtitle {
   font-size: 1rem;
-  opacity: 0.5;
-  font-weight: 400;
+  opacity: 0.75; /* Increased from 0.5 for A11y contrast */
+  font-weight: 500;
 }
 
-/* Zen Hero: The Cairn */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Zen Hero: The Cairn (Asymmetric Growth) */
 .zen-hero {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -180,10 +192,36 @@ h1 {
   transition: background-color 0.5s ease, box-shadow 0.5s ease;
 }
 
+@media (max-width: 768px) {
+  .zen-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 30px;
+    border-radius: 40px;
+  }
+  
+  .hero-secondary {
+    border-inline-start: none !important;
+    border-block-start: 1px solid var(--border);
+    padding-inline-start: 0 !important;
+    padding-block-start: 40px;
+    flex-direction: row !important;
+    justify-content: space-around;
+  }
+}
+
 .hero-visual {
   display: flex;
   align-items: center;
   gap: 40px;
+  min-width: 0; /* Prevent overflow */
+}
+
+@media (max-width: 480px) {
+  .hero-visual {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 .cairn-stack {
@@ -192,6 +230,7 @@ h1 {
   align-items: center;
   width: 120px;
   min-height: 200px;
+  flex-shrink: 0;
 }
 
 .stone {
@@ -199,7 +238,7 @@ h1 {
   border: 1px solid rgba(255, 255, 255, 0.4);
   /* Organic stone shape: irregular but balanced */
   border-radius: 48% 52% 50% 50% / 42% 38% 62% 58%;
-  margin-bottom: -15px; /* Overlap for stacking effect */
+  margin-block-end: -15px; /* Overlap for stacking effect */
   position: relative;
   transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   animation: stone-drop 0.8s forwards;
@@ -231,15 +270,17 @@ h1 {
 .hero-primary {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .hero-primary .value {
   font-family: var(--font-serif);
-  font-size: 5rem;
+  font-size: clamp(3rem, 10vw, 5.5rem);
   font-weight: 300;
   color: var(--moss);
   line-height: 0.9;
   letter-spacing: -0.04em;
+  word-break: break-word;
 }
 
 .hero-primary .label {
@@ -247,17 +288,21 @@ h1 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  opacity: 0.3;
-  margin-top: 8px;
+  opacity: 0.4;
+  margin-block-start: 8px;
 }
 
 .hero-secondary {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  border-left: 1px solid var(--border);
-  padding-left: 40px;
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 40px;
   transition: border-color 0.5s ease;
+}
+
+.stat-pill {
+  min-width: 0;
 }
 
 .stat-pill .label {
@@ -266,15 +311,16 @@ h1 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.4;
-  margin-bottom: 4px;
+  opacity: 0.5;
+  margin-block-end: 4px;
 }
 
 .stat-pill .value {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: clamp(1.2rem, 4vw, 1.75rem);
   font-weight: 600;
   color: var(--text);
+  word-break: break-word;
 }
 
 /* Notification System */
@@ -531,27 +577,62 @@ input[type="text"]:focus {
 }
 
 .icon-btn {
-  background: none;
-  border: none;
+  background: var(--stone-100);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 12px;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text);
-  opacity: 0.4;
   cursor: pointer;
-  transition: opacity 0.2s;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
 }
 
 .icon-btn:hover {
+  background: var(--stone-200);
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+
+.icon-btn:hover svg {
   opacity: 1;
 }
 
-.delete-btn:hover {
+.toggle-btn.paused {
+  background: color-mix(in oklch, var(--terra), transparent 90%);
   color: var(--terra);
+  border-color: color-mix(in oklch, var(--terra), transparent 80%);
+}
+
+.toggle-btn.paused svg {
+  color: var(--terra);
+}
+
+.delete-btn {
+  padding: 8px; /* Square for the delete icon */
+  color: var(--text);
+  opacity: 0.3;
+  border-color: transparent;
+  background: transparent;
+}
+
+.delete-btn:hover {
+  background: color-mix(in oklch, var(--terra), transparent 90%);
+  color: var(--terra);
+  opacity: 1;
+  border-color: color-mix(in oklch, var(--terra), transparent 80%);
 }
 
 /* Schedule Editor */

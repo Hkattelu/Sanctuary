@@ -12,18 +12,18 @@
 <body class="zen-popup">
   <div class="grain"></div>
   <div id="flashOverlay" class="flash-overlay"></div>
-  <audio id="focusSound" src="../assets/shutter.mp3"></audio>
+  <audio id="focusSound" preload="none" onerror="this.dataset.failed='true'; this.removeAttribute('src');"></audio>
   
   <div class="card">
     <header>
-      <button id="openOptions" class="icon-btn-header" title="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button id="openOptions" class="icon-btn-header" aria-label="Open Sanctuary Settings" title="Settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" />
           <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
         </svg>
       </button>
       <div class="logo-box">
-        <svg viewBox="0 0 40 40" fill="none">
+        <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
           <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 4" />
           <circle class="logo-pulse" cx="20" cy="20" r="4" fill="currentColor" />
         </svg>
@@ -40,7 +40,7 @@
 
       <div class="status-belt">
         <div class="indicator">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true"></span>
           <span id="statusText">Blocking Active</span>
         </div>
       </div>
@@ -48,39 +48,39 @@
       <div class="controls-header" id="focusHeader">
         <span class="label">Start Focus Session</span>
       </div>
-      <div class="controls" id="focusDurationPresets">
-        <button class="duration-btn" data-duration="15">
-          <span class="val">15</span>
-          <span class="unit">min</span>
+      <div class="controls" id="focusDurationPresets" role="group" aria-labelledby="focusHeader">
+        <button class="duration-btn" data-duration="15" aria-label="Start 15 minute focus session">
+          <span class="val" aria-hidden="true">15</span>
+          <span class="unit" aria-hidden="true">min</span>
         </button>
-        <button class="duration-btn" data-duration="30">
-          <span class="val">30</span>
-          <span class="unit">min</span>
+        <button class="duration-btn" data-duration="30" aria-label="Start 30 minute focus session">
+          <span class="val" aria-hidden="true">30</span>
+          <span class="unit" aria-hidden="true">min</span>
         </button>
-        <button class="duration-btn" data-duration="60">
-          <span class="val">60</span>
-          <span class="unit">min</span>
+        <button class="duration-btn" data-duration="60" aria-label="Start 60 minute focus session">
+          <span class="val" aria-hidden="true">60</span>
+          <span class="unit" aria-hidden="true">min</span>
         </button>
       </div>
 
       <div class="focus-active hidden" id="focusActiveState">
-        <div class="timer-box">
+        <div class="timer-box" aria-live="off">
           <span id="focusTimerDisplay">--:--</span>
           <span class="timer-label">of stillness</span>
         </div>
-        <button id="stopFocusBtn" class="stop-btn">
+        <button id="stopFocusBtn" class="stop-btn" aria-label="Long press to stop focus session">
           <span class="btn-text">Breathe to Exit</span>
-          <div class="progress-overlay" id="exitProgress"></div>
+          <div class="progress-overlay" id="exitProgress" aria-hidden="true"></div>
         </button>
       </div>
 
 
       <div class="quick-add-popup">
-        <span class="label">Quick Add</span>
+        <h2 class="label">Quick Add</h2>
         <div class="preset-pills">
-          <button class="pill" data-domain="x.com">X</button>
-          <button class="pill" data-domain="instagram.com">Instagram</button>
-          <button class="pill" data-domain="youtube.com">YouTube</button>
+          <button class="pill" data-domain="x.com" aria-label="Add X to boundaries">X</button>
+          <button class="pill" data-domain="instagram.com" aria-label="Add Instagram to boundaries">Instagram</button>
+          <button class="pill" data-domain="youtube.com" aria-label="Add YouTube to boundaries">YouTube</button>
         </div>
       </div>
     </main>

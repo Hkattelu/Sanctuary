@@ -164,7 +164,22 @@ async function renderSites() {
       }
     }
     
-    toggleBtn.textContent = site.enabled ? 'Pause' : 'Resume';
+    const labelSpan = toggleBtn.querySelector('.btn-label');
+    const pauseIcon = toggleBtn.querySelector('.icon-pause');
+    const playIcon = toggleBtn.querySelector('.icon-play');
+
+    if (site.enabled) {
+      labelSpan.textContent = 'Pause';
+      pauseIcon.style.display = 'block';
+      playIcon.style.display = 'none';
+      toggleBtn.classList.remove('paused');
+    } else {
+      labelSpan.textContent = 'Resume';
+      pauseIcon.style.display = 'none';
+      playIcon.style.display = 'block';
+      toggleBtn.classList.add('paused');
+    }
+
     toggleBtn.onclick = async () => {
       site.enabled = !site.enabled;
       await saveSites(sites);
@@ -397,5 +412,18 @@ async function init() {
   await renderAdvanced();
 }
 
+// Reactive UI Updates: Instead of polling, listen for storage changes
+chrome.storage.onChanged.addListener((changes, area) => {
+  // Only refresh if relevant keys changed
+  const relevantKeys = ['blockedSites', 'defaultSchedule', 'bypassDuration', 'theme', 'focusMode'];
+  const hasRelevantChange = Object.keys(changes).some(key => relevantKeys.includes(key));
+  
+  // Also check for daily stats updates (stats_YYYY-MM-DD)
+  const hasStatsChange = Object.keys(changes).some(key => key.startsWith('stats_'));
+
+  if (hasRelevantChange || hasStatsChange) {
+    init();
+  }
+});
+
 init();
-setInterval(init, 60000);

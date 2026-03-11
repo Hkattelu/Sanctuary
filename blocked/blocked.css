@@ -6,8 +6,8 @@
   --stone-200: oklch(0.88 0.03 70);
   --ink: oklch(0.15 0.02 260);
   /* Darkened accents for WCAG AA compliance on light bg */
-  --moss: oklch(0.45 0.09 150);
-  --terra: oklch(0.5 0.13 35);
+  --moss: oklch(0.35 0.08 150); /* Darker green */
+  --terra: oklch(0.4 0.1 35);    /* Darker terra */
   --sand: oklch(0.85 0.06 75);
   
   --bg: var(--stone);
@@ -77,8 +77,8 @@
   --stone-100: oklch(0.94 0.02 70);
   --stone-200: oklch(0.88 0.03 70);
   --ink: oklch(0.15 0.02 260);
-  --moss: oklch(0.45 0.09 150);
-  --terra: oklch(0.5 0.13 35);
+  --moss: oklch(0.35 0.08 150);
+  --terra: oklch(0.4 0.1 35);
   --sand: oklch(0.85 0.06 75);
   
   --bg: var(--stone);
@@ -293,8 +293,8 @@ footer {
 }
 
 .zen-button {
-  background: color-mix(in oklch, var(--stone-200), transparent 40%);
-  border: 1px solid transparent;
+  background: color-mix(in oklch, var(--stone-200), transparent 20%);
+  border: 1px solid color-mix(in oklch, var(--text), transparent 85%);
   padding: 14px 28px;
   border-radius: 100px;
   cursor: pointer;
@@ -304,7 +304,7 @@ footer {
   gap: 4px;
   font-family: var(--font-sans);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700; /* Increased from 600 */
   color: var(--text);
   transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   text-decoration: none;
@@ -317,33 +317,33 @@ footer {
 .zen-button:focus-visible {
   outline: 2px solid var(--moss);
   outline-offset: 4px;
-  background: color-mix(in oklch, var(--stone-200), transparent 20%);
+  background: color-mix(in oklch, var(--stone-200), transparent 10%);
 }
 
 .zen-button::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: color-mix(in oklch, var(--stone-200), transparent 10%);
+  background: var(--stone-200); /* Removed color-mix for sharper contrast */
   width: var(--progress, 0%);
   z-index: -1;
   transition: width 1s linear;
-  opacity: 0.5;
+  opacity: 0.3; /* Adjusted opacity */
 }
 
 .zen-button .btn-sub {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700; /* Increased from 600 */
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  opacity: 0.7;
+  opacity: 0.9; /* Increased from 0.7 */
   transition: opacity 0.3s;
 }
 
 .zen-button:hover {
-  background: color-mix(in oklch, var(--stone-200), transparent 20%);
+  background: var(--stone-200);
   transform: translateY(-2px);
-  border-color: color-mix(in oklch, var(--text), transparent 85%);
+  border-color: color-mix(in oklch, var(--text), transparent 70%);
   box-shadow: 0 4px 20px -8px color-mix(in oklch, var(--text), transparent 90%);
 }
 
@@ -357,12 +357,12 @@ footer {
 
 .zen-button.primary {
   color: var(--moss);
-  background: color-mix(in oklch, var(--moss), transparent 90%);
-  border-color: color-mix(in oklch, var(--moss), transparent 90%);
+  background: color-mix(in oklch, var(--moss), transparent 85%); /* Reduced transparency from 90% */
+  border-color: color-mix(in oklch, var(--moss), transparent 80%);
 }
 
 .zen-button.primary:hover {
-  background: color-mix(in oklch, var(--moss), transparent 80%);
+  background: color-mix(in oklch, var(--moss), transparent 75%); /* Reduced transparency from 80% */
   color: color-mix(in oklch, var(--moss), black 15%);
   border-color: color-mix(in oklch, var(--moss), transparent 70%);
 }
@@ -373,12 +373,12 @@ footer {
 
 .zen-button.secondary:not(:disabled) {
   color: var(--terra);
-  background: color-mix(in oklch, var(--terra), transparent 90%);
-  border-color: color-mix(in oklch, var(--terra), transparent 90%);
+  background: color-mix(in oklch, var(--terra), transparent 85%); /* Reduced transparency from 90% */
+  border-color: color-mix(in oklch, var(--terra), transparent 80%);
 }
 
 .zen-button.secondary:not(:disabled):hover {
-  background: color-mix(in oklch, var(--terra), transparent 80%);
+  background: color-mix(in oklch, var(--terra), transparent 75%); /* Reduced transparency from 80% */
   border-color: color-mix(in oklch, var(--terra), transparent 70%);
 }
 
