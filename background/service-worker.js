@@ -4,6 +4,7 @@ import {
   setBlockedSites, 
   DEFAULT_BLOCKED_SITES, 
   getBypassDuration,
+  isScheduleActive,
   getFocusMode,
   setFocusMode,
   clearFocusMode,
@@ -161,12 +162,8 @@ export async function syncRules() {
       
       // If no schedule exists, assume always blocked
       if (!site.schedule) return true;
-      
-      const { days, startMinutes, endMinutes } = site.schedule;
-      const dayMatch = days.includes(currentDay);
-      const timeMatch = currentMinutes >= startMinutes && currentMinutes < endMinutes;
-      
-      return dayMatch && timeMatch;
+
+      return isScheduleActive(site.schedule, currentDay, currentMinutes);
     });
   }
 

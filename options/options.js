@@ -8,6 +8,7 @@ import {
   setBypassDuration, 
   timeStringToMinutes, 
   minutesToTimeString,
+  isScheduleActive,
   getTheme,
   setTheme,
   applyPreset
@@ -72,21 +73,23 @@ async function renderCairn(totalBlocks) {
     const stone = document.createElement('div');
     stone.className = 'stone';
     
-    // Scale and shape logic
-    const baseWidth = 120;
-    const width = Math.max(40, baseWidth - (i * 8) - (Math.random() * 10));
-    const height = Math.max(20, 45 - (i * 1.5) - (Math.random() * 5));
+    // Scale and shape logic: wide foundation, progressively smaller top stones
+    const progress = i / Math.max(stoneCount - 1, 1);
+    const width = Math.max(44, 130 - (progress * 62) + (Math.random() * 10 - 5));
+    const height = Math.max(18, 36 - (progress * 12) + (Math.random() * 6 - 3));
+    const depth = Math.max(6, Math.round(height * 0.42));
     
     stone.style.width = `${width}px`;
     stone.style.height = `${height}px`;
+    stone.style.setProperty('--stone-depth', `${depth}px`);
     
     // Random rotation for organic stack
-    const rotation = (Math.random() * 6 - 3).toFixed(1); // -3deg to 3deg
-    stone.style.transform = `rotate(${rotation}deg)`;
+    const rotation = (Math.random() * 5 - 2.5).toFixed(1); // -2.5deg to 2.5deg
+    stone.style.setProperty('--stone-tilt', `${rotation}deg`);
     
     // Asymmetric offset
     const offset = (Math.random() * 10 - 5).toFixed(1);
-    stone.style.marginLeft = `${offset}px`;
+    stone.style.setProperty('--stone-offset', `${offset}px`);
     
     stone.style.animationDelay = `${i * 0.15}s`;
     stone.style.zIndex = stoneCount - i;
@@ -152,11 +155,7 @@ async function renderSites() {
       statusInd.title = 'Always Bound';
       statusInd.classList.add('active');
     } else {
-      const { days, startMinutes, endMinutes } = site.schedule;
-      const dayMatch = days.includes(currentDay);
-      const timeMatch = currentMinutes >= startMinutes && currentMinutes < endMinutes;
-      
-      if (dayMatch && timeMatch) {
+      if (isScheduleActive(site.schedule, currentDay, currentMinutes)) {
         statusInd.title = 'Active Now';
         statusInd.classList.add('active');
       } else {

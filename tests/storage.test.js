@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { getTheme, setTheme, getBlockedSites, setBlockedSites, getDefaultSchedule, setDefaultSchedule, getBypassDuration, setBypassDuration, timeStringToMinutes, minutesToTimeString } from '../utils/storage.js';
+import { getTheme, setTheme, getBlockedSites, setBlockedSites, getDefaultSchedule, setDefaultSchedule, getBypassDuration, setBypassDuration, timeStringToMinutes, minutesToTimeString, isScheduleActive } from '../utils/storage.js';
 
 // Mock chrome API
 global.chrome = {
@@ -132,6 +132,38 @@ describe('Storage Utils - Time Conversions', () => {
   it('should convert minutes to time string', () => {
     expect(minutesToTimeString(540)).toBe('09:00');
     expect(minutesToTimeString(1050)).toBe('17:30');
+  });
+});
+describe('Storage Utils - Schedule Evaluation', () => {
+  it('should activate for same-day schedule windows', () => {
+    const schedule = { days: [1], startMinutes: 540, endMinutes: 1020 };
+    expect(isScheduleActive(schedule, 1, 600)).toBe(true);
+  });
+
+  it('should not activate outside same-day schedule windows', () => {
+    const schedule = { days: [1], startMinutes: 540, endMinutes: 1020 };
+    expect(isScheduleActive(schedule, 1, 500)).toBe(false);
+    expect(isScheduleActive(schedule, 2, 600)).toBe(false);
+  });
+
+  it('should activate in late window for overnight schedules', () => {
+    const schedule = { days: [1], startMinutes: 480, endMinutes: 60 }; // 8:00 -> 1:00
+    expect(isScheduleActive(schedule, 1, 1320)).toBe(true); // Monday 22:00
+  });
+
+  it('should activate in early window based on previous scheduled day', () => {
+    const schedule = { days: [1], startMinutes: 480, endMinutes: 60 }; // 8:00 -> 1:00
+    expect(isScheduleActive(schedule, 2, 30)).toBe(true); // Tuesday 00:30 (from Monday window)
+  });
+
+  it('should not activate overnight early window when previous day is not scheduled', () => {
+    const schedule = { days: [2], startMinutes: 480, endMinutes: 60 }; // Tuesday 8:00 -> Wednesday 1:00
+    expect(isScheduleActive(schedule, 2, 30)).toBe(false); // Tuesday 00:30 should be inactive
+  });
+
+  it('should keep start-equals-end schedules inactive', () => {
+    const schedule = { days: [1], startMinutes: 600, endMinutes: 600 };
+    expect(isScheduleActive(schedule, 1, 600)).toBe(false);
   });
 });
 

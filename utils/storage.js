@@ -94,6 +94,34 @@ export async function getBypassDuration() {
 export async function setBypassDuration(minutes) {
   await chrome.storage.sync.set({ bypassDuration: parseInt(minutes) });
 }
+export function isScheduleActive(schedule, currentDay, currentMinutes) {
+  if (!schedule) return true;
+
+  const { days = [], startMinutes, endMinutes } = schedule;
+  if (!days.includes(currentDay) && !days.includes((currentDay + 6) % 7)) {
+    return false;
+  }
+
+  // start === end intentionally means inactive window
+  if (startMinutes === endMinutes) {
+    return false;
+  }
+
+  // Same-day schedule (e.g. 9:00 -> 17:00)
+  if (startMinutes < endMinutes) {
+    return days.includes(currentDay) &&
+      currentMinutes >= startMinutes &&
+      currentMinutes < endMinutes;
+  }
+
+  // Overnight schedule (e.g. 20:00 -> 01:00)
+  // Active either late on selected day OR early on following day.
+  const previousDay = (currentDay + 6) % 7;
+  const lateWindowMatch = days.includes(currentDay) && currentMinutes >= startMinutes;
+  const earlyWindowMatch = days.includes(previousDay) && currentMinutes < endMinutes;
+
+  return lateWindowMatch || earlyWindowMatch;
+}
 
 export function timeStringToMinutes(timeStr) {
   if (!timeStr) return 0;
