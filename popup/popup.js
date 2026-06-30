@@ -9,14 +9,21 @@ async function renderQuickAdd() {
   const sites = await getBlockedSites();
   const blockedDomains = new Set(sites.map(s => s.domain));
   
+  let visibleCount = 0;
   document.querySelectorAll('.pill').forEach(btn => {
     const domain = btn.dataset.domain;
     if (blockedDomains.has(domain)) {
       btn.style.display = 'none';
     } else {
       btn.style.display = 'inline-flex';
+      visibleCount++;
     }
   });
+
+  const container = document.querySelector('.quick-add-popup');
+  if (container) {
+    container.style.display = visibleCount > 0 ? 'flex' : 'none';
+  }
 }
 
 async function addNewSite(domain) {

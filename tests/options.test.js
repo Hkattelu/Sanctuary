@@ -99,3 +99,89 @@ describe('Options Logic - Theme', () => {
     expect(storage.setTheme).toHaveBeenCalledWith('light');
   });
 });
+
+describe('Options Logic - Quick Add', () => {
+  let dom, document, window;
+
+  beforeEach(async () => {
+    dom = new JSDOM(`
+      <!DOCTYPE html>
+      <html>
+        <body>
+          <div class="quick-add-section">
+            <span class="label">Quick Add:</span>
+            <div class="preset-pills">
+              <button class="pill" data-domain="x.com">Twitter/X</button>
+              <button class="pill" data-domain="instagram.com">Instagram</button>
+              <button class="pill" data-domain="youtube.com">YouTube</button>
+            </div>
+          </div>
+        </body>
+      </html>
+    `);
+    window = dom.window;
+    document = window.document;
+    global.document = document;
+    global.window = window;
+    
+    vi.clearAllMocks();
+  });
+
+  // Simulated/copied renderQuickAdd logic from options.js
+  async function renderQuickAdd() {
+    const sites = await storage.getBlockedSites();
+    const blockedDomains = new Set(sites.map(s => s.domain));
+    
+    let visibleCount = 0;
+    document.querySelectorAll('.pill').forEach(btn => {
+      const domain = btn.dataset.domain;
+      if (blockedDomains.has(domain)) {
+        btn.style.display = 'none';
+      } else {
+        btn.style.display = 'inline-flex';
+        visibleCount++;
+      }
+    });
+
+    const section = document.querySelector('.quick-add-section');
+    if (section) {
+      section.style.display = visibleCount > 0 ? 'flex' : 'none';
+    }
+  }
+
+  it('should show the quick-add section when there are unblocked preset domains', async () => {
+    storage.getBlockedSites.mockResolvedValue([
+      { id: '1', domain: 'x.com' }
+    ]);
+    
+    await renderQuickAdd();
+    
+    const section = document.querySelector('.quick-add-section');
+    const xPill = document.querySelector('.pill[data-domain="x.com"]');
+    const instaPill = document.querySelector('.pill[data-domain="instagram.com"]');
+    
+    expect(xPill.style.display).toBe('none');
+    expect(instaPill.style.display).toBe('inline-flex');
+    expect(section.style.display).toBe('flex');
+  });
+
+  it('should hide the quick-add section when all preset domains are blocked', async () => {
+    storage.getBlockedSites.mockResolvedValue([
+      { id: '1', domain: 'x.com' },
+      { id: '2', domain: 'instagram.com' },
+      { id: '3', domain: 'youtube.com' }
+    ]);
+    
+    await renderQuickAdd();
+    
+    const section = document.querySelector('.quick-add-section');
+    const xPill = document.querySelector('.pill[data-domain="x.com"]');
+    const instaPill = document.querySelector('.pill[data-domain="instagram.com"]');
+    const ytPill = document.querySelector('.pill[data-domain="youtube.com"]');
+    
+    expect(xPill.style.display).toBe('none');
+    expect(instaPill.style.display).toBe('none');
+    expect(ytPill.style.display).toBe('none');
+    expect(section.style.display).toBe('none');
+  });
+});

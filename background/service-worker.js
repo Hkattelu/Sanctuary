@@ -17,11 +17,6 @@ chrome.runtime.onInstalled.addListener(async () => {
     await setBlockedSites(DEFAULT_BLOCKED_SITES);
   }
   
-  // Set up the heartbeat alarm
-  await chrome.alarms.create('checkSchedule', {
-    periodInMinutes: 1
-  });
-  
   await syncRules();
 });
 
@@ -169,17 +164,19 @@ export async function syncRules() {
 
   const rules = sitesToBlock.map((site, index) => {
     const id = index + 1;
-    const redirectUrl = chrome.runtime.getURL(`blocked/blocked.html?site=${encodeURIComponent(site.domain)}`);
+    const escapedDomain = site.domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regexFilter = `^https?://(?:[^/]*\\.)?${escapedDomain}(?:[/?#].*)?$`;
+    const redirectUrl = chrome.runtime.getURL(`blocked/blocked.html?site=${encodeURIComponent(site.domain)}&url=\\0`);
     
     return {
       id,
       priority: 1,
       action: {
         type: 'redirect',
-        redirect: { url: redirectUrl }
+        redirect: { regexSubstitution: redirectUrl }
       },
       condition: {
-        urlFilter: `||${site.domain}^`,
+        regexFilter,
         resourceTypes: ['main_frame']
       }
     };
@@ -195,4 +192,76 @@ export async function syncRules() {
     removeRuleIds,
     addRules: rules
   });
+
+  await scheduleNextSync();
 }
+
+async function scheduleNextSync() {
+  const blockedSites = await getBlockedSites();
+  const focusMode = await getFocusMode();
+  
+  // If focusMode is active, it runs for a fixed duration.
+  // The alarm 'focusTimer' is already scheduled to end the focus session.
+  if (focusMode) return;
+
+  const now = new Date();
+  let nextTransition = null;
+
+  blockedSites.forEach(site => {
+    if (!site.enabled || !site.schedule) return;
+    
+    const candidates = getCandidateDates(site.schedule, now);
+    candidates.forEach(date => {
+      if (!nextTransition || date < nextTransition) {
+        nextTransition = date;
+      }
+    });
+  });
+
+  // Calculate delay in minutes
+  let delayInMinutes = 60; // default safety fallback: check in 1 hour
+  
+  if (nextTransition) {
+    const diffMs = nextTransition.getTime() - now.getTime();
+    const diffMins = Math.max(1, Math.ceil(diffMs / (60 * 1000)));
+    // Cap at 60 minutes for safety/timezone drift guard
+    delayInMinutes = Math.min(diffMins, 60);
+  }
+
+  // Reschedule the 'checkSchedule' alarm
+  await chrome.alarms.clear('checkSchedule');
+  await chrome.alarms.create('checkSchedule', {
+    delayInMinutes: delayInMinutes
+  });
+}
+
+function getCandidateDates(schedule, now) {
+  const candidates = [];
+
+  for (let offset = 0; offset <= 7; offset++) {
+    const baseDate = new Date(now.getTime() + offset * 24 * 60 * 60 * 1000);
+    
+    // Candidate 1: startMinutes
+    const dateStart = new Date(baseDate);
+    dateStart.setHours(Math.floor(schedule.startMinutes / 60), schedule.startMinutes % 60, 0, 0);
+    if (dateStart > now) {
+      candidates.push(dateStart);
+    }
+    
+    // Candidate 2: endMinutes
+    const dateEnd = new Date(baseDate);
+    dateEnd.setHours(Math.floor(schedule.endMinutes / 60), schedule.endMinutes % 60, 0, 0);
+    if (dateEnd > now) {
+      candidates.push(dateEnd);
+    }
+  }
+  return candidates;
+}
+
+// Run syncRules on startup
+chrome.runtime.onStartup.addListener(async () => {
+  await syncRules();
+});
+
+// Run immediately on service worker evaluation
+syncRules().catch(console.error);

@@ -514,3 +514,21 @@ footer {
   pointer-events: none;
   transition: width 0.1s linear;
 }
+
+.donation-link-popup {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--moss);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.donation-link-popup:hover {
+  opacity: 1;
+}

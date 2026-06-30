@@ -158,3 +158,14 @@ export async function setFocusMode(startTime, duration) {
 export async function clearFocusMode() {
   await chrome.storage.local.remove('focusMode');
 }
+
+export const DEFAULT_BREATHING_DURATION = 15; // seconds
+
+export async function getBreathingDuration() {
+  const result = await chrome.storage.sync.get('breathingDuration');
+  return typeof result.breathingDuration !== 'undefined' ? result.breathingDuration : DEFAULT_BREATHING_DURATION;
+}
+
+export async function setBreathingDuration(seconds) {
+  await chrome.storage.sync.set({ breathingDuration: parseInt(seconds) });
+}

@@ -1,5 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { getTheme, setTheme, getBlockedSites, setBlockedSites, getDefaultSchedule, setDefaultSchedule, getBypassDuration, setBypassDuration, timeStringToMinutes, minutesToTimeString, isScheduleActive } from '../utils/storage.js';
+import { 
+  getTheme, 
+  setTheme, 
+  getBlockedSites, 
+  setBlockedSites, 
+  getDefaultSchedule, 
+  setDefaultSchedule, 
+  getBypassDuration, 
+  setBypassDuration, 
+  timeStringToMinutes, 
+  minutesToTimeString, 
+  isScheduleActive,
+  getBreathingDuration,
+  setBreathingDuration
+} from '../utils/storage.js';
 
 // Mock chrome API
 global.chrome = {
@@ -164,6 +178,30 @@ describe('Storage Utils - Schedule Evaluation', () => {
   it('should keep start-equals-end schedules inactive', () => {
     const schedule = { days: [1], startMinutes: 600, endMinutes: 600 };
     expect(isScheduleActive(schedule, 1, 600)).toBe(false);
+  });
+});
+
+describe('Storage Utils - Breathing Duration', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('should return default duration if none is stored', async () => {
+    chrome.storage.sync.get.mockResolvedValue({});
+    const secs = await getBreathingDuration();
+    expect(secs).toBe(15);
+    expect(chrome.storage.sync.get).toHaveBeenCalledWith('breathingDuration');
+  });
+
+  it('should return stored duration', async () => {
+    chrome.storage.sync.get.mockResolvedValue({ breathingDuration: 25 });
+    const secs = await getBreathingDuration();
+    expect(secs).toBe(25);
+  });
+
+  it('should set breathing duration', async () => {
+    await setBreathingDuration(30);
+    expect(chrome.storage.sync.set).toHaveBeenCalledWith({ breathingDuration: 30 });
   });
 });
 

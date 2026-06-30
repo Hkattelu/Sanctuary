@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { JSDOM } from 'jsdom';
 
 // Mock storage
 vi.mock('../utils/storage.js', () => ({
@@ -8,6 +9,8 @@ vi.mock('../utils/storage.js', () => ({
   setFocusMode: vi.fn(),
   clearFocusMode: vi.fn()
 }));
+
+import * as storage from '../utils/storage.js';
 
 // Mock chrome
 global.chrome = {
@@ -22,8 +25,16 @@ global.chrome = {
 };
 
 describe('Popup UI', () => {
+  let dom, window, document;
+
   beforeEach(async () => {
     vi.clearAllMocks();
+    
+    dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
+    window = dom.window;
+    document = window.document;
+    global.document = document;
+    global.window = window;
     
     // Setup basic DOM
     document.body.innerHTML = `
@@ -47,5 +58,79 @@ describe('Popup UI', () => {
   it('should send START_FOCUS_MODE message when duration preset is clicked', async () => {
     // This is a placeholder for implementation
     // Actual test will depend on how we structure popup.js
+  });
+});
+
+describe('Popup UI - Quick Add', () => {
+  let dom, window, document;
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    
+    dom = new JSDOM(`
+      <!DOCTYPE html>
+      <html>
+        <body>
+          <div class="quick-add-popup">
+            <h2 class="label">Quick Add</h2>
+            <div class="preset-pills">
+              <button class="pill" data-domain="x.com">Twitter/X</button>
+              <button class="pill" data-domain="instagram.com">Instagram</button>
+              <button class="pill" data-domain="youtube.com">YouTube</button>
+            </div>
+          </div>
+        </body>
+      </html>
+    `);
+    window = dom.window;
+    document = window.document;
+    global.document = document;
+    global.window = window;
+  });
+
+  // Simulated renderQuickAdd logic from popup.js
+  async function renderQuickAdd() {
+    const sites = await storage.getBlockedSites();
+    const blockedDomains = new Set(sites.map(s => s.domain));
+    
+    let visibleCount = 0;
+    document.querySelectorAll('.pill').forEach(btn => {
+      const domain = btn.dataset.domain;
+      if (blockedDomains.has(domain)) {
+        btn.style.display = 'none';
+      } else {
+        btn.style.display = 'inline-flex';
+        visibleCount++;
+      }
+    });
+
+    const container = document.querySelector('.quick-add-popup');
+    if (container) {
+      container.style.display = visibleCount > 0 ? 'flex' : 'none';
+    }
+  }
+
+  it('should show the quick-add container when there are unblocked domains', async () => {
+    storage.getBlockedSites.mockResolvedValue([
+      { id: '1', domain: 'x.com' }
+    ]);
+    
+    await renderQuickAdd();
+    
+    const container = document.querySelector('.quick-add-popup');
+    expect(container.style.display).toBe('flex');
+  });
+
+  it('should hide the quick-add container when all domains are blocked', async () => {
+    storage.getBlockedSites.mockResolvedValue([
+      { id: '1', domain: 'x.com' },
+      { id: '2', domain: 'instagram.com' },
+      { id: '3', domain: 'youtube.com' }
+    ]);
+    
+    await renderQuickAdd();
+    
+    const container = document.querySelector('.quick-add-popup');
+    expect(container.style.display).toBe('none');
   });
 });

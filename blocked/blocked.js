@@ -1,5 +1,5 @@
 // blocked/blocked.js
-import { getTheme } from '../utils/storage.js';
+import { getTheme, getBreathingDuration } from '../utils/storage.js';
 
 async function applyTheme() {
   const theme = await getTheme();
@@ -36,8 +36,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const siteConfig = {
     'reddit.com': {
       theme: 'theme-reddit',
-      prompt: "The rabbit hole is endless.\nYou are not.",
-      closeBtnText: "Escape the Hivemind",
+      prompt: "Reddit can wait.\nTake a breath.",
+      closeBtnText: "Step Away",
       subText: "Close this tab"
     },
     'linkedin.com': {
@@ -80,9 +80,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Check for exact match or domain containment
   let activeConfig = null;
-  // Iterate keys to find a match (e.g. 'old.reddit.com' includes 'reddit.com')
+  // Iterate keys to find a match (e.g. 'old.reddit.com' matches 'reddit.com')
   for (const key of Object.keys(siteConfig)) {
-    if (domain.includes(key)) {
+    if (domain === key || domain.endsWith('.' + key)) {
       activeConfig = siteConfig[key];
       break;
     }
@@ -114,7 +114,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Countdown for the bypass button
-  const TOTAL_SECONDS = 15;
+  const breathingDuration = await getBreathingDuration();
+  const TOTAL_SECONDS = breathingDuration;
   let secondsLeft = TOTAL_SECONDS;
   const countdownLabel = document.getElementById('countdownLabel');
   
@@ -149,13 +150,28 @@ document.addEventListener('DOMContentLoaded', async () => {
       domain: domain 
     }, (response) => {
       if (response && response.status === 'success') {
-        // Redirect back to the original site
-        window.location.href = `https://${domain}`;
+        // Redirect back to the original URL if present, otherwise fallback to the domain
+        const urlIndex = window.location.href.indexOf('&url=');
+        let originalUrl = `https://${domain}`;
+        if (urlIndex !== -1) {
+          originalUrl = window.location.href.substring(urlIndex + 5);
+        }
+        window.location.href = originalUrl;
       }
     });
   });
 
   closeTabBtn.addEventListener('click', () => {
-    window.close();
+    if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.getCurrent) {
+      chrome.tabs.getCurrent((tab) => {
+        if (tab && tab.id) {
+          chrome.tabs.remove(tab.id);
+        } else {
+          window.close();
+        }
+      });
+    } else {
+      window.close();
+    }
   });
 });

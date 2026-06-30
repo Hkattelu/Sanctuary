@@ -18,6 +18,7 @@ global.chrome = {
   runtime: {
     onInstalled: { addListener: vi.fn() },
     onMessage: { addListener: vi.fn() },
+    onStartup: { addListener: vi.fn() },
     getURL: vi.fn((path) => `chrome-extension://id/${path}`)
   },
   alarms: {
@@ -78,7 +79,9 @@ describe('Background Service Worker - Focus Mode', () => {
     const nuclearDomains = Object.values(PRESET_CATEGORIES).flat();
     
     nuclearDomains.forEach(domain => {
-      const rule = call.addRules.find(r => r.condition.urlFilter === `||${domain}^`);
+      const escapedDomain = domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regexFilter = `^https?://(?:[^/]*\\.)?${escapedDomain}(?:[/?#].*)?$`;
+      const rule = call.addRules.find(r => r.condition.regexFilter === regexFilter);
       expect(rule).toBeDefined();
     });
   });

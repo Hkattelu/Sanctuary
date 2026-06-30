@@ -356,15 +356,15 @@ footer {
 }
 
 .zen-button.primary {
-  color: var(--moss);
-  background: color-mix(in oklch, var(--moss), transparent 85%); /* Reduced transparency from 90% */
-  border-color: color-mix(in oklch, var(--moss), transparent 80%);
+  color: var(--stone);
+  background: var(--moss);
+  border-color: var(--moss);
 }
 
 .zen-button.primary:hover {
-  background: color-mix(in oklch, var(--moss), transparent 75%); /* Reduced transparency from 80% */
-  color: color-mix(in oklch, var(--moss), black 15%);
-  border-color: color-mix(in oklch, var(--moss), transparent 70%);
+  background: color-mix(in oklch, var(--moss), var(--ink) 15%);
+  border-color: color-mix(in oklch, var(--moss), var(--ink) 15%);
+  color: var(--stone);
 }
 
 .zen-button.secondary {
@@ -372,14 +372,15 @@ footer {
 }
 
 .zen-button.secondary:not(:disabled) {
-  color: var(--terra);
-  background: color-mix(in oklch, var(--terra), transparent 85%); /* Reduced transparency from 90% */
-  border-color: color-mix(in oklch, var(--terra), transparent 80%);
+  color: var(--stone);
+  background: var(--terra);
+  border-color: var(--terra);
 }
 
 .zen-button.secondary:not(:disabled):hover {
-  background: color-mix(in oklch, var(--terra), transparent 75%); /* Reduced transparency from 80% */
-  border-color: color-mix(in oklch, var(--terra), transparent 70%);
+  background: color-mix(in oklch, var(--terra), var(--ink) 15%);
+  border-color: color-mix(in oklch, var(--terra), var(--ink) 15%);
+  color: var(--stone);
 }
 
 .zen-button:disabled {

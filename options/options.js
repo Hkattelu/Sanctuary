@@ -11,7 +11,9 @@ import {
   isScheduleActive,
   getTheme,
   setTheme,
-  applyPreset
+  applyPreset,
+  getBreathingDuration,
+  setBreathingDuration
 } from '../utils/storage.js';
 
 const themeSelect = document.getElementById('themeSelect');
@@ -212,6 +214,7 @@ async function renderAdvanced() {
   if (!defaultScheduleEditor) return;
   const schedule = await getDefaultSchedule();
   const bypassDuration = await getBypassDuration();
+  const breathingDuration = await getBreathingDuration();
 
   // Handle Bypass Duration UI
   const bypassInput = document.getElementById('bypassDurationInput');
@@ -224,6 +227,33 @@ async function renderAdvanced() {
       if (val > 0) {
         await setBypassDuration(val);
         showToast('Bypass rhythm updated.', 'success');
+      }
+    };
+  }
+
+  // Handle Breathing Duration UI
+  const breathingInput = document.getElementById('breathingDurationInput');
+  const breathingValueSpan = document.getElementById('breathingDurationValue');
+  const saveBreathingBtn = document.getElementById('saveBreathingDurationBtn');
+
+  if (breathingInput) {
+    breathingInput.value = breathingDuration;
+    if (breathingValueSpan) {
+      breathingValueSpan.textContent = `${breathingDuration} seconds`;
+    }
+    breathingInput.oninput = (e) => {
+      if (breathingValueSpan) {
+        breathingValueSpan.textContent = `${e.target.value} seconds`;
+      }
+    };
+  }
+
+  if (saveBreathingBtn) {
+    saveBreathingBtn.onclick = async () => {
+      const val = parseInt(breathingInput.value);
+      if (val >= 5 && val <= 60) {
+        await setBreathingDuration(val);
+        showToast('Breathing rhythm updated.', 'success');
       }
     };
   }
@@ -295,14 +325,21 @@ async function renderQuickAdd() {
   const sites = await getBlockedSites();
   const blockedDomains = new Set(sites.map(s => s.domain));
   
+  let visibleCount = 0;
   document.querySelectorAll('.pill').forEach(btn => {
     const domain = btn.dataset.domain;
     if (blockedDomains.has(domain)) {
       btn.style.display = 'none';
     } else {
       btn.style.display = 'inline-flex';
+      visibleCount++;
     }
   });
+
+  const section = document.querySelector('.quick-add-section');
+  if (section) {
+    section.style.display = visibleCount > 0 ? 'flex' : 'none';
+  }
 }
 
 async function saveSites(sites) {
@@ -311,7 +348,29 @@ async function saveSites(sites) {
   await renderQuickAdd();
 }
 
-async function addNewSite(domain) {
+function normalizeDomain(input) {
+  let clean = input.trim().toLowerCase();
+  clean = clean.replace(/^(https?:\/\/)?(www\.)?/, '');
+  clean = clean.split('/')[0].split('?')[0].split('#')[0];
+  return clean;
+}
+
+function isValidDomain(domain) {
+  const domainRegex = /^[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,63}(:[0-9]{1,5})?$/i;
+  const localRegex = /^localhost(:[0-9]{1,5})?$/i;
+  const ipRegex = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}(:[0-9]{1,5})?$/;
+  return domainRegex.test(domain) || localRegex.test(domain) || ipRegex.test(domain);
+}
+
+async function addNewSite(rawDomain) {
+  const domain = normalizeDomain(rawDomain);
+  if (!domain) return;
+
+  if (!isValidDomain(domain)) {
+    showToast(`"${rawDomain}" is not a valid domain name.`, 'error');
+    return;
+  }
+
   const sites = await getBlockedSites();
   if (sites.some(s => s.domain === domain)) {
     showToast(`${domain} is already in your boundaries.`, 'error');
@@ -414,7 +473,7 @@ async function init() {
 // Reactive UI Updates: Instead of polling, listen for storage changes
 chrome.storage.onChanged.addListener((changes, area) => {
   // Only refresh if relevant keys changed
-  const relevantKeys = ['blockedSites', 'defaultSchedule', 'bypassDuration', 'theme', 'focusMode'];
+  const relevantKeys = ['blockedSites', 'defaultSchedule', 'bypassDuration', 'breathingDuration', 'theme', 'focusMode'];
   const hasRelevantChange = Object.keys(changes).some(key => relevantKeys.includes(key));
   
   // Also check for daily stats updates (stats_YYYY-MM-DD)

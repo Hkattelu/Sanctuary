@@ -789,6 +789,58 @@ input[type="number"] {
   width: 100%;
 }
 
+/* Breathing Duration Styling */
+.breathing-duration-wrapper {
+  background: var(--card-bg);
+  padding: 32px;
+  border-radius: 32px;
+  box-shadow: 0 10px 30px var(--card-shadow);
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.breathing-duration-wrapper .slider-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breathing-duration-wrapper .slider-value {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--moss);
+}
+
+/* Style range input nicely */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stone-100);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--moss);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
 .section-desc {
   margin-bottom: 24px;
   opacity: 0.6;
@@ -877,4 +929,44 @@ input[type="number"] {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.support-sanctuary-card {
+  background: var(--stone-100);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 24px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.support-sanctuary-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.support-sanctuary-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.7;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.support-sanctuary-card .support-btn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 10px 24px;
 }
