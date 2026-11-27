@@ -1,136 +1,76 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 
-// Mock storage
-vi.mock('../utils/storage.js', () => ({
-  getTheme: vi.fn().mockResolvedValue('light'),
-  getBlockedSites: vi.fn().mockResolvedValue([]),
-  getFocusMode: vi.fn().mockResolvedValue(null),
-  setFocusMode: vi.fn(),
-  clearFocusMode: vi.fn()
-}));
+const popupHTML = readFileSync(new URL('../popup/popup.html', import.meta.url), 'utf8');
 
-import * as storage from '../utils/storage.js';
-
-// Mock chrome
-global.chrome = {
-  runtime: {
-    sendMessage: vi.fn().mockResolvedValue({ status: 'success' }),
-    openOptionsPage: vi.fn()
-  },
-  storage: {
-    local: { get: vi.fn().mockResolvedValue({}) },
-    sync: { get: vi.fn().mockResolvedValue({}) }
-  }
-};
-
-describe('Popup UI', () => {
-  let dom, window, document;
+describe('Popup current-site action', () => {
+  let dom;
+  let chrome;
 
   beforeEach(async () => {
-    vi.clearAllMocks();
-    
-    dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
-    window = dom.window;
-    document = window.document;
-    global.document = document;
-    global.window = window;
-    
-    // Setup basic DOM
-    document.body.innerHTML = `
-      <div id="statusText"></div>
-      <div id="dailySaved"></div>
-      <div id="focusDurationPresets">
-        <button class="duration-btn" data-duration="15">15m</button>
-        <button class="duration-btn" data-duration="30">30m</button>
-        <button class="duration-btn" data-duration="60">60m</button>
-      </div>
-      <div id="focusActiveState" class="hidden">
-        <span id="focusTimerDisplay"></span>
-        <button id="stopFocusBtn">Breathe to Exit</button>
-      </div>
-    `;
-    
-    // We'll need to import popup.js logic. 
-    // Since popup.js is an IIFE or top-level script, we might need to wrap it or trigger DOMContentLoaded.
-  });
-
-  it('should send START_FOCUS_MODE message when duration preset is clicked', async () => {
-    // This is a placeholder for implementation
-    // Actual test will depend on how we structure popup.js
-  });
-});
-
-describe('Popup UI - Quick Add', () => {
-  let dom, window, document;
-
-  beforeEach(async () => {
-    vi.clearAllMocks();
-    
-    dom = new JSDOM(`
-      <!DOCTYPE html>
-      <html>
-        <body>
-          <div class="quick-add-popup">
-            <h2 class="label">Quick Add</h2>
-            <div class="preset-pills">
-              <button class="pill" data-domain="x.com">Twitter/X</button>
-              <button class="pill" data-domain="instagram.com">Instagram</button>
-              <button class="pill" data-domain="youtube.com">YouTube</button>
-            </div>
-          </div>
-        </body>
-      </html>
-    `);
-    window = dom.window;
-    document = window.document;
-    global.document = document;
-    global.window = window;
-  });
-
-  // Simulated renderQuickAdd logic from popup.js
-  async function renderQuickAdd() {
-    const sites = await storage.getBlockedSites();
-    const blockedDomains = new Set(sites.map(s => s.domain));
-    
-    let visibleCount = 0;
-    document.querySelectorAll('.pill').forEach(btn => {
-      const domain = btn.dataset.domain;
-      if (blockedDomains.has(domain)) {
-        btn.style.display = 'none';
-      } else {
-        btn.style.display = 'inline-flex';
-        visibleCount++;
+    vi.resetModules();
+    dom = new JSDOM(popupHTML);
+    await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
+    chrome = {
+      tabs: { query: vi.fn() },
+      runtime: { sendMessage: vi.fn() },
+      storage: {
+        local: { get: vi.fn().mockResolvedValue({}) },
+        sync: { get: vi.fn().mockResolvedValue({}) }
       }
-    });
-
-    const container = document.querySelector('.quick-add-popup');
-    if (container) {
-      container.style.display = visibleCount > 0 ? 'flex' : 'none';
-    }
-  }
-
-  it('should show the quick-add container when there are unblocked domains', async () => {
-    storage.getBlockedSites.mockResolvedValue([
-      { id: '1', domain: 'x.com' }
-    ]);
-    
-    await renderQuickAdd();
-    
-    const container = document.querySelector('.quick-add-popup');
-    expect(container.style.display).toBe('flex');
+    };
+    vi.stubGlobal('document', dom.window.document);
+    vi.stubGlobal('chrome', chrome);
   });
 
-  it('should hide the quick-add container when all domains are blocked', async () => {
-    storage.getBlockedSites.mockResolvedValue([
-      { id: '1', domain: 'x.com' },
-      { id: '2', domain: 'instagram.com' },
-      { id: '3', domain: 'youtube.com' }
-    ]);
-    
-    await renderQuickAdd();
-    
-    const container = document.querySelector('.quick-add-popup');
-    expect(container.style.display).toBe('none');
+  afterEach(() => {
+    dom.window.close();
+    vi.unstubAllGlobals();
+  });
+
+  async function openPopup(url) {
+    chrome.tabs.query.mockResolvedValue([{ id: 9, url }]);
+    await import('../popup/popup.js');
+    document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+    await vi.waitFor(() => {
+      expect(chrome.tabs.query).toHaveBeenCalledWith({ active: true, currentWindow: true });
+      expect(chrome.storage.local.get).toHaveBeenCalledTimes(2);
+    });
+    return document.getElementById('blockCurrentSite');
+  }
+
+  it('shows the current site and sends a block request when clicked', async () => {
+    chrome.runtime.sendMessage.mockResolvedValue({ status: 'success' });
+    const button = await openPopup('https://www.example.com:8443/posts?a=1');
+
+    expect(document.getElementById('currentSite').hidden).toBe(false);
+    expect(document.getElementById('currentSiteDomain').textContent).toBe('example.com:8443 · All hours');
+    expect(document.querySelector('.quick-add-popup')).toBeNull();
+    button.click();
+
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({
+      type: 'BLOCK_CURRENT_SITE',
+      tabId: 9,
+      domain: 'example.com:8443'
+    });
+    await vi.waitFor(() => expect(document.getElementById('currentSiteStatus').textContent).toMatch(/blocked at all hours/));
+    expect(button.disabled).toBe(true);
+  });
+
+  it('hides the action on Chrome pages', async () => {
+    await openPopup('chrome://extensions/');
+
+    expect(document.getElementById('currentSite').hidden).toBe(true);
+    expect(chrome.runtime.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('shows a retryable error when the background request fails', async () => {
+    chrome.runtime.sendMessage.mockRejectedValue(new Error('No response'));
+    const button = await openPopup('https://example.com/');
+    button.click();
+
+    await vi.waitFor(() => expect(document.getElementById('currentSiteStatus').textContent).toMatch(/Try again/));
+    expect(button.disabled).toBe(false);
   });
 });

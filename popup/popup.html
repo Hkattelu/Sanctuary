@@ -45,6 +45,15 @@
         </div>
       </div>
 
+      <div id="currentSite" hidden>
+        <button type="button" id="blockCurrentSite" class="action-btn main-action block-current-site"
+                aria-labelledby="blockCurrentSiteLabel" aria-describedby="currentSiteDomain">
+          <span class="btn-text" id="blockCurrentSiteLabel">Block this site</span>
+          <span class="current-site-domain" id="currentSiteDomain"></span>
+        </button>
+        <p class="current-site-status" id="currentSiteStatus" role="status"></p>
+      </div>
+
       <div class="controls-header" id="focusHeader">
         <span class="label">Start Focus Session</span>
       </div>
@@ -72,16 +81,6 @@
           <span class="btn-text">Breathe to Exit</span>
           <div class="progress-overlay" id="exitProgress" aria-hidden="true"></div>
         </button>
-      </div>
-
-
-      <div class="quick-add-popup">
-        <h2 class="label">Quick Add</h2>
-        <div class="preset-pills">
-          <button class="pill" data-domain="x.com" aria-label="Add Twitter/X to boundaries">Twitter/X</button>
-          <button class="pill" data-domain="instagram.com" aria-label="Add Instagram to boundaries">Instagram</button>
-          <button class="pill" data-domain="youtube.com" aria-label="Add YouTube to boundaries">YouTube</button>
-        </div>
       </div>
     </main>
 

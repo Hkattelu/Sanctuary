@@ -31,6 +31,16 @@ export async function setBlockedSites(sites) {
   await chrome.storage.sync.set({ blockedSites: sites });
 }
 
+export function getSiteBoundary(url) {
+  try {
+    const page = new URL(url);
+    if (!['http:', 'https:'].includes(page.protocol)) return null;
+    return page.host.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+
 export async function isSiteBlocked(domain) {
   const sites = await getBlockedSites();
   return sites.some(site => site.domain === domain);

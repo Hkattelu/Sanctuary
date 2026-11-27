@@ -4,12 +4,16 @@ import {
   setBlockedSites, 
   DEFAULT_BLOCKED_SITES, 
   getBypassDuration,
+  getSiteBoundary,
   isScheduleActive,
   getFocusMode,
   setFocusMode,
   clearFocusMode,
   PRESET_CATEGORIES
 } from '../utils/storage.js';
+
+let pendingRuleSync = Promise.resolve();
+let pendingSiteBlock = Promise.resolve();
 
 chrome.runtime.onInstalled.addListener(async () => {
   const sites = await getBlockedSites();
@@ -42,6 +46,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   try {
     if (message.type === 'BLOCK_EVENT') {
       logBlockEvent(message.domain).catch(console.error);
+    } else if (message.type === 'BLOCK_CURRENT_SITE') {
+      const request = pendingSiteBlock.then(() => blockCurrentSite(message.tabId, message.domain));
+      pendingSiteBlock = request.catch(() => {});
+      request
+        .then(sendResponse)
+        .catch((err) => {
+          console.error('[Sanctuary] Current site block error:', err);
+          sendResponse({ status: 'error' });
+        });
+      return true;
     } else if (message.type === 'BYPASS_SITE') {
       handleBypass(message.domain)
         .then(() => sendResponse({ status: 'success' }))
@@ -65,6 +79,47 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     console.error('[Sanctuary] Message handling error:', err);
   }
 });
+
+async function blockCurrentSite(tabId, domain) {
+  const tab = await chrome.tabs.get(tabId);
+  const observedDomain = getSiteBoundary(tab.url);
+  if (!tab.active || !observedDomain || observedDomain !== domain ||
+      (tab.pendingUrl && getSiteBoundary(tab.pendingUrl) !== domain)) {
+    return { status: 'tab-changed' };
+  }
+
+  const sites = await getBlockedSites();
+  const focusMode = await getFocusMode();
+  const now = new Date();
+  const hasAllowException = !focusMode && sites.some(site =>
+    site.ruleType === 'allow' && isBoundaryActive(site, now) &&
+    new RegExp(createBoundaryRegexFilter(site.domain), 'i').test(tab.url)
+  );
+  if (hasAllowException) return { status: 'allow-exception' };
+
+  const existing = sites.find(site => site.domain === domain && site.ruleType !== 'allow');
+  if (!existing) {
+    sites.push({ id: crypto.randomUUID(), domain, enabled: true, schedule: null });
+    await setBlockedSites(sites);
+  } else if (!existing.enabled || existing.schedule) {
+    existing.enabled = true;
+    existing.schedule = null;
+    await setBlockedSites(sites);
+  }
+  await syncRules();
+
+  // The block is saved even if the tab is closed or moves while rules are updated.
+  const currentTab = await chrome.tabs.get(tabId).catch(() => null);
+  if (currentTab?.active && currentTab.url === tab.url &&
+      (!currentTab.pendingUrl || currentTab.pendingUrl === tab.url)) {
+    await chrome.tabs.update(tabId, { url: getBlockedPageUrl(domain, tab.url) });
+  }
+  return { status: 'success' };
+}
+
+function getBlockedPageUrl(domain, originalUrl) {
+  return chrome.runtime.getURL(`blocked/blocked.html?site=${encodeURIComponent(domain)}&url=${originalUrl}`);
+}
 
 async function logBlockEvent(domain) {
   const dateStr = new Date().toISOString().slice(0, 10);
@@ -135,12 +190,16 @@ export async function stopFocusSession() {
   await syncRules();
 }
 
-export async function syncRules() {
+export function syncRules() {
+  const sync = pendingRuleSync.then(updateRules);
+  pendingRuleSync = sync.catch(() => {});
+  return sync;
+}
+
+async function updateRules() {
   const blockedSites = await getBlockedSites();
   const focusMode = await getFocusMode();
   const now = new Date();
-  const currentDay = now.getDay(); // 0 (Sun) - 6 (Sat)
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
   
   let sitesToBlock = [];
 
@@ -152,20 +211,13 @@ export async function syncRules() {
     ]);
     sitesToBlock = Array.from(nuclearDomains).map(domain => ({ domain }));
   } else {
-    sitesToBlock = blockedSites.filter(site => {
-      if (!site.enabled) return false;
-      
-      // If no schedule exists, assume always blocked
-      if (!site.schedule) return true;
-
-      return isScheduleActive(site.schedule, currentDay, currentMinutes);
-    });
+    sitesToBlock = blockedSites.filter(site => isBoundaryActive(site, now));
   }
 
   const rules = sitesToBlock.map((site, index) => {
     const id = index + 1;
     const isAllowException = site.ruleType === 'allow';
-    const redirectUrl = chrome.runtime.getURL(`blocked/blocked.html?site=${encodeURIComponent(site.domain)}&url=\\0`);
+    const redirectUrl = getBlockedPageUrl(site.domain, '\\0');
     
     return {
       id,
@@ -193,6 +245,10 @@ export async function syncRules() {
   });
 
   await scheduleNextSync();
+}
+
+function isBoundaryActive(site, now) {
+  return site.enabled && isScheduleActive(site.schedule, now.getDay(), now.getHours() * 60 + now.getMinutes());
 }
 
 /**

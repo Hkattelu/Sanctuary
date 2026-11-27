@@ -1,45 +1,47 @@
 // popup/popup.js
-import { getTheme, getBlockedSites, setBlockedSites, getDefaultSchedule, getFocusMode } from '../utils/storage.js';
+import { getTheme, getFocusMode, getSiteBoundary } from '../utils/storage.js';
 
 let timerInterval;
 let longPressTimeout;
 let longPressStart;
 
-async function renderQuickAdd() {
-  const sites = await getBlockedSites();
-  const blockedDomains = new Set(sites.map(s => s.domain));
-  
-  let visibleCount = 0;
-  document.querySelectorAll('.pill').forEach(btn => {
-    const domain = btn.dataset.domain;
-    if (blockedDomains.has(domain)) {
-      btn.style.display = 'none';
-    } else {
-      btn.style.display = 'inline-flex';
-      visibleCount++;
+async function setupCurrentSite() {
+  const section = document.getElementById('currentSite');
+  if (!section) return;
+
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const domain = getSiteBoundary(tab?.url);
+  if (!domain || !Number.isInteger(tab.id)) return;
+
+  const button = document.getElementById('blockCurrentSite');
+  const siteDomain = document.getElementById('currentSiteDomain');
+  const status = document.getElementById('currentSiteStatus');
+  siteDomain.textContent = `${domain} · All hours`;
+  section.hidden = false;
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Blocking site…';
+    try {
+      const response = await chrome.runtime.sendMessage({ type: 'BLOCK_CURRENT_SITE', tabId: tab.id, domain });
+      if (response?.status === 'success') {
+        status.textContent = 'Site blocked at all hours. You can change it in Settings.';
+        return;
+      }
+      if (response?.status === 'tab-changed') {
+        status.textContent = 'The tab changed. Reopen Sanctuary to block the current site.';
+        return;
+      }
+      if (response?.status === 'allow-exception') {
+        status.textContent = 'An allow exception applies to this page. Change it in Settings to block the site.';
+      } else {
+        status.textContent = 'Couldn’t finish blocking the site. Try again.';
+      }
+    } catch {
+      status.textContent = 'Couldn’t finish blocking the site. Try again.';
     }
+    button.disabled = false;
   });
-
-  const container = document.querySelector('.quick-add-popup');
-  if (container) {
-    container.style.display = visibleCount > 0 ? 'flex' : 'none';
-  }
-}
-
-async function addNewSite(domain) {
-  const sites = await getBlockedSites();
-  if (sites.some(s => s.domain === domain)) return;
-  
-  const defaultSchedule = await getDefaultSchedule();
-  sites.push({
-    id: Date.now().toString(),
-    domain: domain,
-    enabled: true,
-    schedule: defaultSchedule
-  });
-
-  await setBlockedSites(sites);
-  await renderQuickAdd();
 }
 
 async function applyTheme() {
@@ -126,7 +128,7 @@ async function refreshFocusUI() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   await applyTheme();
-  await renderQuickAdd();
+  setupCurrentSite().catch(console.error);
   await refreshFocusUI();
 
   const dailySaved = document.getElementById('dailySaved');
@@ -187,9 +189,4 @@ document.addEventListener('DOMContentLoaded', async () => {
     stopBtn.addEventListener('mouseleave', resetPress);
     stopBtn.addEventListener('touchend', resetPress);
   }
-
-  // Quick Add
-  document.querySelectorAll('.pill').forEach(btn => {
-    btn.addEventListener('click', () => addNewSite(btn.dataset.domain));
-  });
 });

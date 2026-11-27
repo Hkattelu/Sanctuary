@@ -307,6 +307,50 @@ main {
   opacity: 0.6;
 }
 
+.block-current-site {
+  width: 100%;
+  font-family: inherit;
+}
+
+.block-current-site:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.block-current-site:disabled {
+  cursor: default;
+  opacity: 0.7;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  transform: none;
+  box-shadow: none;
+}
+
+.current-site-domain {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+
+.current-site-status {
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.current-site-status:not(:empty) {
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-current-site {
+    transition: none;
+  }
+
+  .block-current-site:hover {
+    transform: none;
+  }
+}
+
 .icon-only {
   width: 56px;
   background: var(--btn-secondary-bg);
@@ -344,13 +388,6 @@ footer {
   margin: 0 auto;
 }
 
-.quick-add-popup {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-}
-
 .controls-header {
   text-align: center;
   margin-bottom: -12px;
@@ -386,32 +423,6 @@ footer {
 
 .duration-btn:active {
   transform: scale(0.95);
-}
-
-.preset-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-
-.pill {
-  border: 1px solid var(--border);
-  background: var(--card-bg);
-  color: var(--text);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.pill:hover {
-  background: var(--stone-100);
-  border-color: var(--moss);
-  color: var(--moss);
-  transform: translateY(-1px);
 }
 
 /* Focus Mode Enhancements */
