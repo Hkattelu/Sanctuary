@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sanctuary",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "description": "A mindful site blocker that replaces distractions with reflection prompts and a calm pause screen. Reclaim your focus.",
   "permissions": [
     "declarativeNetRequest",

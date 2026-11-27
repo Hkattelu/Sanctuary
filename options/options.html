@@ -101,11 +101,16 @@
 
           <form id="addSiteForm" class="add-site-row">
             <div class="input-wrapper">
-              <label for="newSiteDomain" class="sr-only">New site domain</label>
-              <input type="text" id="newSiteDomain" placeholder="Enter domain to block (e.g. twitter.com)" required>
+              <label for="newSiteDomain" class="sr-only">Site or path</label>
+              <input type="text" id="newSiteDomain" placeholder="Site or path (e.g. facebook.com/messages)" required>
             </div>
-            <button type="submit" class="zen-btn primary">Add Site</button>
+            <select id="newSiteRuleType" aria-label="Boundary type">
+              <option value="block">Block</option>
+              <option value="allow">Allow exception</option>
+            </select>
+            <button type="submit" class="zen-btn primary">Add Boundary</button>
           </form>
+          <p class="boundary-help">Allow exceptions override a broader block, so you can block facebook.com while keeping facebook.com/messages available.</p>
         </div>
 
         <div class="list-container">
@@ -185,6 +190,7 @@
         <div class="entry-meta">
           <span class="status-indicator" aria-hidden="true"></span>
           <span class="domain"></span>
+          <span class="rule-type"></span>
         </div>
         <div class="entry-controls">
           <button class="icon-btn toggle-btn" aria-label="Pause or Resume boundary">

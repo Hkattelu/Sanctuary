@@ -91,7 +91,7 @@ async function handleBypass(domain) {
     priority: 10, 
     action: { type: 'allow' },
     condition: {
-      urlFilter: `||${domain}^`,
+      regexFilter: createBoundaryRegexFilter(domain),
       resourceTypes: ['main_frame']
     }
   };
@@ -164,19 +164,18 @@ export async function syncRules() {
 
   const rules = sitesToBlock.map((site, index) => {
     const id = index + 1;
-    const escapedDomain = site.domain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regexFilter = `^https?://(?:[^/]*\\.)?${escapedDomain}(?:[/?#].*)?$`;
+    const isAllowException = site.ruleType === 'allow';
     const redirectUrl = chrome.runtime.getURL(`blocked/blocked.html?site=${encodeURIComponent(site.domain)}&url=\\0`);
     
     return {
       id,
-      priority: 1,
-      action: {
+      priority: isAllowException ? 2 : 1,
+      action: isAllowException ? { type: 'allow' } : {
         type: 'redirect',
-        redirect: { regexSubstitution: redirectUrl }
+        redirect: { regexSubstitution: redirectUrl },
       },
       condition: {
-        regexFilter,
+        regexFilter: createBoundaryRegexFilter(site.domain),
         resourceTypes: ['main_frame']
       }
     };
@@ -194,6 +193,24 @@ export async function syncRules() {
   });
 
   await scheduleNextSync();
+}
+
+/**
+ * Converts a boundary such as facebook.com/messages into a main-frame matcher.
+ * A path boundary also includes its nested routes and query/hash variants.
+ *
+ * @param {string} boundary A hostname, optionally followed by a path.
+ * @return {string} A declarativeNetRequest regular expression.
+ */
+export function createBoundaryRegexFilter(boundary) {
+  const pathStart = boundary.indexOf('/');
+  const hostname = pathStart === -1 ? boundary : boundary.slice(0, pathStart);
+  const path = pathStart === -1 ? '' : boundary.slice(pathStart);
+  const escapedHostname = hostname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escapedPath = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pathSuffix = path ? `${escapedPath}(?:[/?#].*)?` : '(?:[/?#].*)?';
+
+  return `^https?://(?:[^/]*\\.)?${escapedHostname}${pathSuffix}$`;
 }
 
 async function scheduleNextSync() {

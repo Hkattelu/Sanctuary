@@ -37,6 +37,7 @@ if (themeSelect) {
 
 const addSiteForm = document.getElementById('addSiteForm');
 const newSiteDomain = document.getElementById('newSiteDomain');
+const newSiteRuleType = document.getElementById('newSiteRuleType');
 const sitesContainer = document.getElementById('sitesContainer');
 const siteTemplate = document.getElementById('siteTemplate');
 const totalBlocksEl = document.getElementById('totalBlocks');
@@ -140,6 +141,7 @@ async function renderSites() {
   sites.forEach((site, index) => {
     const clone = siteTemplate.content.cloneNode(true);
     const domainSpan = clone.querySelector('.domain');
+    const ruleTypeSpan = clone.querySelector('.rule-type');
     const statusInd = clone.querySelector('.status-indicator');
     const toggleBtn = clone.querySelector('.toggle-btn');
     const scheduleBtn = clone.querySelector('.edit-schedule-btn');
@@ -148,11 +150,17 @@ async function renderSites() {
     const saveScheduleBtn = clone.querySelector('.save-schedule-btn');
     
     domainSpan.textContent = site.domain;
+    const isAllowException = site.ruleType === 'allow';
+    ruleTypeSpan.textContent = isAllowException ? 'Allowed' : 'Blocked';
+    ruleTypeSpan.classList.toggle('allow', isAllowException);
     
     // Status Logic
     statusInd.className = 'status-indicator';
     if (!site.enabled) {
       statusInd.title = 'Paused';
+    } else if (isAllowException) {
+      statusInd.title = 'Allowed exception';
+      statusInd.classList.add('allowed');
     } else if (!site.schedule) {
       statusInd.title = 'Always Bound';
       statusInd.classList.add('active');
@@ -348,45 +356,61 @@ async function saveSites(sites) {
   await renderQuickAdd();
 }
 
-function normalizeDomain(input) {
-  let clean = input.trim().toLowerCase();
-  clean = clean.replace(/^(https?:\/\/)?(www\.)?/, '');
-  clean = clean.split('/')[0].split('?')[0].split('#')[0];
-  return clean;
+function normalizeBoundary(input) {
+  const clean = input.trim().toLowerCase();
+  if (!clean) return '';
+
+  try {
+    const url = new URL(/^[a-z]+:\/\//i.test(clean) ? clean : `https://${clean}`);
+    if (!['http:', 'https:'].includes(url.protocol)) return '';
+
+    const hostname = url.hostname.replace(/^www\./, '');
+    const port = url.port ? `:${url.port}` : '';
+    const path = url.pathname.replace(/\/+$/, '');
+    return `${hostname}${port}${path}`;
+  } catch (err) {
+    return '';
+  }
 }
 
-function isValidDomain(domain) {
+function isValidBoundary(boundary) {
+  const domain = boundary.split('/')[0];
   const domainRegex = /^[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,63}(:[0-9]{1,5})?$/i;
   const localRegex = /^localhost(:[0-9]{1,5})?$/i;
   const ipRegex = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}(:[0-9]{1,5})?$/;
   return domainRegex.test(domain) || localRegex.test(domain) || ipRegex.test(domain);
 }
 
-async function addNewSite(rawDomain) {
-  const domain = normalizeDomain(rawDomain);
-  if (!domain) return;
+async function addNewSite(rawBoundary, ruleType = 'block') {
+  const boundary = normalizeBoundary(rawBoundary);
+  if (!boundary) {
+    showToast(`"${rawBoundary}" is not a valid site or path.`, 'error');
+    return;
+  }
 
-  if (!isValidDomain(domain)) {
-    showToast(`"${rawDomain}" is not a valid domain name.`, 'error');
+  if (!isValidBoundary(boundary)) {
+    showToast(`"${rawBoundary}" is not a valid site or path.`, 'error');
     return;
   }
 
   const sites = await getBlockedSites();
-  if (sites.some(s => s.domain === domain)) {
-    showToast(`${domain} is already in your boundaries.`, 'error');
+  if (sites.some(s => s.domain === boundary &&
+      (s.ruleType || 'block') === ruleType)) {
+    showToast(`${boundary} is already in your boundaries.`, 'error');
     return;
   }
   
   const defaultSchedule = await getDefaultSchedule();
   sites.push({
     id: Date.now().toString(),
-    domain: domain,
+    domain: boundary,
+    ruleType,
     enabled: true,
     schedule: defaultSchedule
   });
   
   await saveSites(sites);
-  showToast(`${domain} boundary defined.`, 'success');
+  showToast(`${boundary} ${ruleType === 'allow' ? 'allowed' : 'blocked'}.`, 'success');
 }
 
 if (addSiteForm) {
@@ -394,7 +418,7 @@ if (addSiteForm) {
     e.preventDefault();
     const domain = newSiteDomain.value.trim();
     if (domain) {
-      await addNewSite(domain);
+      await addNewSite(domain, newSiteRuleType.value);
       newSiteDomain.value = '';
     }
   };

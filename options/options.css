@@ -252,9 +252,12 @@ h1 {
   --stone-offset: 0px;
   --stone-depth: 10px;
   background:
-    radial-gradient(120% 120% at 26% 18%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.22) 28%, transparent 52%),
-    linear-gradient(165deg, color-mix(in oklch, var(--stone-100), white 24%) 0%, var(--stone-100) 48%, color-mix(in oklch, var(--stone-200), black 6%) 100%);
-  border: 1px solid color-mix(in oklch, var(--stone-200), white 35%);
+    radial-gradient(circle at 74% 68%, rgba(46, 42, 35, 0.12) 0 2%, transparent 2.8%),
+    radial-gradient(circle at 28% 74%, rgba(46, 42, 35, 0.09) 0 1.6%, transparent 2.5%),
+    radial-gradient(circle at 63% 31%, rgba(255, 255, 255, 0.34) 0 1.7%, transparent 2.7%),
+    radial-gradient(125% 110% at 24% 12%, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.12) 27%, transparent 54%),
+    linear-gradient(165deg, color-mix(in oklch, var(--stone-100), white 17%) 0%, var(--stone-100) 49%, color-mix(in oklch, var(--stone-200), black 11%) 100%);
+  border: 1px solid color-mix(in oklch, var(--stone-200), white 19%);
   border-radius: 42% 58% 48% 52% / 52% 44% 56% 48%;
   margin-block-end: calc(var(--stone-depth) * -0.52); /* Overlap for stacking effect */
   position: relative;
@@ -266,10 +269,10 @@ h1 {
 
   /* Layered shadows for stronger 3D depth */
   box-shadow: 
-    inset 0 1px 2px rgba(255, 255, 255, 0.8),
-    inset 0 -8px 10px rgba(0, 0, 0, 0.08),
-    0 calc(var(--stone-depth) * 0.65) calc(var(--stone-depth) * 1.9) rgba(0, 0, 0, 0.11),
-    0 2px 5px rgba(0, 0, 0, 0.06);
+    inset 1px 2px 3px rgba(255, 255, 255, 0.48),
+    inset -5px -9px 12px rgba(45, 41, 35, 0.12),
+    0 calc(var(--stone-depth) * 0.65) calc(var(--stone-depth) * 1.9) rgba(35, 31, 25, 0.16),
+    0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
 .stone::before {
@@ -306,6 +309,10 @@ h1 {
 
 .stone:nth-child(3n) {
   border-radius: 46% 54% 52% 48% / 56% 44% 58% 42%;
+}
+
+.stone:nth-child(4n) {
+  background-position: 17px 9px, -11px 4px, 8px -7px, 0 0, 0 0;
 }
 
 @keyframes stone-drop {
@@ -552,6 +559,25 @@ input[type="text"]:focus {
   border-top: 1px solid var(--border);
 }
 
+.add-site-row select {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+.boundary-help {
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  opacity: 0.64;
+}
+
 /* Lists */
 .list-container {
   margin-top: 80px;
@@ -605,6 +631,22 @@ input[type="text"]:focus {
   letter-spacing: -0.01em;
 }
 
+.rule-type {
+  background: color-mix(in oklch, var(--terra), transparent 88%);
+  border-radius: 999px;
+  color: var(--terra);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 7px;
+  text-transform: uppercase;
+}
+
+.rule-type.allow {
+  background: color-mix(in oklch, var(--moss), transparent 88%);
+  color: var(--moss);
+}
+
 .status-indicator {
   width: 8px;
   height: 8px;
@@ -613,6 +655,11 @@ input[type="text"]:focus {
 }
 
 .status-indicator.active {
+  background: var(--moss);
+  box-shadow: 0 0 10px var(--moss);
+}
+
+.status-indicator.allowed {
   background: var(--moss);
   box-shadow: 0 0 10px var(--moss);
 }
